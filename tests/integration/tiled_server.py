@@ -13,6 +13,9 @@ uvicorn:
   host: {host}
   port: {port}
 
+streaming_cache:
+  uri: memory
+
 authentication:
   allow_anonymous_access: true
   single_user_api_key: "{api_key}"
@@ -21,10 +24,10 @@ trees:
   - path: /
     tree: catalog
     args:
-      uri: "sqlite:///{catalog_path}"
+      uri: "{catalog_uri}"
       writable_storage:
         - "{storage_path}"
-        - "sqlite:///{catalog_path}"
+        - "{catalog_uri}"
       # This creates the database if it does not exist. This is convenient, but in
       # a horizontally-scaled deployment, this can be a race condition and multiple
       # containers may simultaneously attempt to create the database.
@@ -33,6 +36,8 @@ trees:
       # tiled catalog init URI
       #
       # separately.
+      readable_storage:
+        - "{storage_path}"
       init_if_not_exists: true
 """
 
@@ -40,6 +45,7 @@ trees:
 @dataclass()
 class TiledServerInfo:
     storage_path: Path
+    catalog_uri: str
     host: str = "127.0.0.1"
     port: str = "8719"
     Popen: subprocess.Popen | None = None
@@ -60,10 +66,9 @@ class TiledServerInfo:
         """
         if self.executor is not None:
             raise RuntimeError("Tiled is already running")
-        catalog_path = self.storage_path / "catalog.db"
         # Write the configuration file
         config_str = CONFIG.format(
-            catalog_path=catalog_path,
+            catalog_uri=self.catalog_uri,
             storage_path=self.storage_path,
             port=self.port,
             host=self.host,
@@ -78,7 +83,9 @@ class TiledServerInfo:
         assert tiled_exe is not None
         tiled_cmd = [tiled_exe, "serve", "config"]
         cmd = " ".join(tiled_cmd)
-        self.executor = HTTPExecutor(cmd, self.uri, "(405|200)", stdout=1, stderr=2)
+        self.executor = HTTPExecutor(
+            cmd, self.uri, "(405|200)", stdout=2, stderr=2, timeout=20
+        )
         self.executor.start()
 
     def stop(self):
@@ -87,6 +94,7 @@ class TiledServerInfo:
         if tiled_process is None:
             warnings.warn("Cannot stop server that was not started.")
             return
+        tiled_process._timeout = 1  # We need to force kill this for some reason
         tiled_process.stop()
         tiled_process = None
 

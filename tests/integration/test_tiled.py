@@ -1,5 +1,8 @@
 # Tests to check the integration of Haven with Tiled
 
+import json
+from pathlib import Path
+
 import pytest
 from ophyd_async import sim
 from ophyd_async.core import init_devices
@@ -10,9 +13,11 @@ from haven.plans import scan
 
 
 @pytest.fixture()
-def writer(tiled_server):
+def writer(tiled_catalog):
 
-    writer_ = tiled_writer(TiledConfig(writer_profile="tiled_writable"))
+    writer_ = tiled_writer(
+        TiledConfig(writer_profile="tiled_writable", writer_batch_size=1)
+    )
     try:
         yield writer_
     finally:
@@ -27,7 +32,7 @@ def writer(tiled_server):
 @pytest.mark.filterwarnings(
     "ignore:.*does not correspond to a valid versioning date:UserWarning"
 )
-def test_streams(tiled_server, writer):
+def test_streams(writer):
     RE = run_engine(tiled_writer=writer, call_returns_result=True)
     # Prepare ophyd-async devices
     pattern_generator = sim.PatternGenerator()
@@ -41,6 +46,30 @@ def test_streams(tiled_server, writer):
     assert result.exit_status == "success"
     (uid,) = result.run_start_uids
     assert "primary" in writer.client[uid].keys()
+
+
+@pytest.mark.slow
+# This warning gets raised when running with github actions
+@pytest.mark.filterwarnings(
+    'ignore:.*"/home/runner/work/haven/haven" is shallow and may cause errors:UserWarning'
+)
+@pytest.mark.filterwarnings(
+    "ignore:.*does not correspond to a valid versioning date:UserWarning"
+)
+def test_tiled_writer_array_shape(writer):
+    # Bluesky-tiled-writer recently changed the array shape, make sure
+    # it works
+    jsonfile = Path(__file__).parent / "sim-det-docs.json"
+    with open(jsonfile, mode="r") as fd:
+        docs = [json.loads(line) for line in fd.readlines()]
+    # Execute the plan
+    for doc in docs:
+        writer(*doc.values())
+    # Check that the array adapter has the correct shape
+    uid = docs[0]["doc"]["uid"]
+    run = writer.client[uid]
+    assert run["primary"]["sim_det"].shape != (3, 1, 1040, 1392)
+    assert run["primary"]["sim_det"].shape == (3, 1040, 1392)
 
 
 # -----------------------------------------------------------------------------

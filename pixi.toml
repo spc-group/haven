@@ -109,6 +109,7 @@ pytest-dependency = ">=0.6.1, <0.7"
 pytest-timeout = ">=2.4.0,<3"
 autoapi = "*"
 build = "*"
+pytest-postgresql = ">=10.0.0, <11"
 
 [feature.dev.tasks]
 check-types = "mypy"
@@ -116,6 +117,9 @@ make-docs = "make html --directory=docs/"
 
 [feature.dev.activation.env]
 QSERVER_HTTP_SERVER_CONFIG = "${PWD}qserver_http_config.yml"
+
+[feature.dev.dependencies]
+postgresql = ">=18.7,<19"
 
 [feature.dev.tasks.tests]
 args = [
