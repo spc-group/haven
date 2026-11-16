@@ -41,7 +41,9 @@ class DataManagementPathProvider(PathProvider):
                 "Configuration key 'data_management.area_detector_path' not set."
             )
         else:
-            dir_path = Path(dir_path) / datakey_name
+            dir_path = Path(dir_path)
+        if datakey_name:
+            dir_path = dir_path / datakey_name
         dir_uri = getattr(config, "area_detector_uri", None)
 
         return PathInfo(

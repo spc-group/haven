@@ -217,12 +217,12 @@ tiled-server = "tiled serve config"
 # - Bayesian optimization of XAFS scan points (CAI group)
 [feature.ai.dependencies]
 # Match the numerical versions required by adaptive-xanes.
-numpy = "==2.3.5"
-scipy = "==1.16.3"
+# numpy = "==2.3.5"
+# scipy = "==1.16.3"
 # pixi-pycharm = "*"  # For Luca to use pycharm easilyq
 
 [feature.ai.pypi-dependencies]
-# adaptive-xanes = { git = "https://github.com/AdvancedPhotonSource/adaptive-xanes.git" }
+adaptive-xanes = { git = "https://github.com/AdvancedPhotonSource/adaptive-xanes.git" }
 aps-ai-beamline-controller = "==0.0.104"
 # This package will eventually be available on PyPI, but for now it
 # breaks CI so is being removed

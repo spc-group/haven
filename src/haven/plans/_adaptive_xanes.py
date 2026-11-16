@@ -499,7 +499,7 @@ def adaptive_xanes(
         n_initial_measurements=n_initial_measurements,
     )
     # Execute the plan
-    first_point: Mapping[Device, int | float] = {
+    first_point: Mapping[Device, np.floating[Any]] = {
         energy_positioner: np.median(energy_range)
     }
     yield from adaptive_plan(
