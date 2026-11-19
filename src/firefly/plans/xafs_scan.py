@@ -118,7 +118,7 @@ class XafsRegionsManager(RegionsManager):
         for spinbox in [start_spin_box, stop_spin_box]:
             spinbox.setMinimum(float("-inf"))
             spinbox.setMaximum(float("inf"))
-            spinbox.setStepType(spinbox.AdaptiveDecimalStepType)
+            spinbox.setStepType(spinbox.StepType.AdaptiveDecimalStepType)
             spinbox.setDecimals(self.energy_precision)
         num_points_spin_box.setMinimum(2)
         num_points_spin_box.setMaximum(999_999_999)
@@ -250,7 +250,7 @@ class XafsRegionsManager(RegionsManager):
                 line_edit.setValue(new_value)
 
     @Slot()
-    def update_step_size(self, row: int):
+    def update_step_size(self, *args, row: int):
         widgets = self.row_widgets(row)
         start = widgets.start_spin_box.value()
         stop = widgets.stop_spin_box.value()

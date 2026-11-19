@@ -105,7 +105,7 @@ class VoltmetersDisplay(display.FireflyDisplay):
         else:
             log.warning("No shutters found, disabling checkbox.")
             self.ui.shutter_checkbox.setEnabled(False)
-            self.ui.shutter_checkbox.setCheckState(False)
+            self.ui.shutter_checkbox.setChecked(False)
 
     def update_queue_status(self, status):
         super().update_queue_status(status)

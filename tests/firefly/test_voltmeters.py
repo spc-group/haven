@@ -6,7 +6,7 @@ from bluesky_queueserver_api import BPlan
 from ophyd_async.core import Device
 from pydm import widgets as PyDMWidgets
 from pydm.widgets.analog_indicator import PyDMAnalogIndicator
-from qtpy import QtWidgets
+from qtpy import QtCore, QtWidgets
 
 from firefly.voltmeters import SplitIonChamberSetRow, VoltmetersDisplay
 from haven.devices import IonChamber, SplitIonChamberSet, SRS570PreAmplifier
@@ -235,7 +235,7 @@ async def test_shutters_checkbox_no_shutters(voltmeters_display, sim_registry):
     await display.update_devices(sim_registry)
     # Ensure checkbox has been disabled
     assert not checkbox.isEnabled()
-    assert not checkbox.checkState()
+    assert checkbox.checkState() == QtCore.Qt.CheckState.Unchecked
     assert not display.ui.shutter_checkbox.setChecked(True)
     combobox_items = [combobox.itemText(idx) for idx in range(combobox.count())]
     assert len(combobox_items) == 0

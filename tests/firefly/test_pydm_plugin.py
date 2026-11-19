@@ -55,7 +55,7 @@ async def async_signal(sim_registry):
 async def async_channel(qapp, qtbot, async_signal):
 
     class SigHolder(QObject):
-        send_value = QSignal(float)
+        send_value = QSignal((float,), (str,), (int,), (bool,), (type,))
 
     sigs = SigHolder()
     channel = PyDMChannel(

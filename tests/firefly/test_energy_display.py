@@ -133,12 +133,12 @@ def test_energy_readbacks(display, mono):
     layout = display.ui.energy_layout
     assert layout.rowCount() == 4
     # First device (mono)
-    lbl = layout.itemAt(2, layout.LabelRole).widget()
+    lbl = layout.itemAt(2, layout.ItemRole.LabelRole).widget()
     assert lbl.text() == "Mono:"
-    hlayout = layout.itemAt(2, layout.FieldRole)
+    hlayout = layout.itemAt(2, layout.ItemRole.FieldRole)
     assert hlayout.count() == 2
     # Second device (ID)
-    lbl = layout.itemAt(3, layout.LabelRole).widget()
+    lbl = layout.itemAt(3, layout.ItemRole.LabelRole).widget()
     assert lbl.text() == "Undulator:"
 
 

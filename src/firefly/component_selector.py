@@ -365,9 +365,11 @@ class ComponentSelector(QWidget):
             log.debug(f"Could not find component for {new_name}, skipping.")
             return
         log.debug(f"Selecting combobox entry: {component.name_item.text()}")
-        selection.setCurrentIndex(
-            component.name_item.index(), selection.ClearAndSelect | selection.Rows
+        print(dir(selection.SelectionFlag))
+        selection_flags = (
+            selection.SelectionFlag.ClearAndSelect | selection.SelectionFlag.Rows
         )
+        selection.setCurrentIndex(component.name_item.index(), selection_flags)
         # Notify interested parties if a device was selected
         device = self.current_component()
         if device is not None:

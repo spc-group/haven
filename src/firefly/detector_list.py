@@ -1,6 +1,6 @@
 from guarneri import Registry
 from ophyd_async.core import Device
-from PyQt5.QtGui import QStandardItem, QStandardItemModel
+from qtpy.QtGui import QStandardItem, QStandardItemModel
 from qtpy.QtWidgets import QAbstractItemView, QListView
 
 

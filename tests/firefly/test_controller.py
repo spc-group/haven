@@ -168,6 +168,7 @@ async def test_load_instrument_registry(controller, qtbot, monkeypatch, mocker):
     assert loader.called
 
 
+@pytest.mark.skip(reason="causes pyside6 seg faults.")
 @pytest.mark.asyncio
 async def test_device_details_window(qtbot, sim_registry, ion_chamber, controller):
     """Check that the controller opens device window when requested."""
@@ -185,6 +186,8 @@ async def test_device_details_window(qtbot, sim_registry, ion_chamber, controlle
     details_button = vm_display._ion_chamber_rows[0].details_button
     with qtbot.waitSignal(ic_action.window_shown, timeout=1000):
         details_button.click()
+    vm_action.window.close()
+    ic_action.window.close()
 
 
 ###########################################################

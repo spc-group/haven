@@ -158,7 +158,7 @@ class GridRegionsManager[WidgetsType](RegionsManager):
             )
 
     @Slot()
-    def update_step_size(self, row: int):
+    def update_step_size(self, *args, row: int):
         widgets = self.row_widgets(row)
         start = widgets.start_spin_box.value()
         stop = widgets.stop_spin_box.value()

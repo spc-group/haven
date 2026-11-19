@@ -24,7 +24,7 @@ xrayutilities = "*"
 
 [environments]
 default =  { solve-group = "default" }
-dev =      { features = ["bluesky", "ipython", "dev",   "pytest", "gui", "qserver", "tiled", "ai"] }
+dev =      { features = ["bluesky", "ipython", "dev",   "pytest", "gui_pyside6", "qserver", "tiled", "ai"] }
 qa =       { features = ["bluesky", "ipython", "qa",    "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
 9bm =      { features = ["bluesky", "ipython", "9bm",   "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
 20bm =      { features = ["bluesky", "ipython", "20bm",   "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
@@ -151,40 +151,33 @@ qt = ">=5.15"
 pyqt = ">=5.15"
 qtawesome = ">=1.4.2"
 pyqtgraph = "*"
-pydm = ">=1.28.1"
+pydm = ">=1.29.0"
 qasync = "*"
-aps-dm-api = ">=10.1.0,<11"
 font-otf-fontawesome = ">=7.2.0,<8"
 
 [feature.gui.pypi-dependencies]
-apsbss = "*"
 bluesky-widgets = "*"
-prefect = ">=3.7.2, <4"
-# PyQT5 = ">=5.15"
 
 [feature.gui.tasks]
 firefly = "firefly"
 
-[feature.gui.activation.env]
-DM_MANAGED_DIRECTORY_STRUCTURE = "1"
-
-# [feature.gui_pyside6.dependencies]
-# qtawesome = ">=1.4.0"
-# pyqtgraph = "*"
-# qasync = "*"
-# bluesky-widgets = "*"
+[feature.gui_pyside6.dependencies]
 # qt6-main = "*"
 # pyside6 = "*"
 
-# [feature.gui_pyside6.pypi-dependencies]
-# apsbss = "*"
-# pydm = ">=1.28.0"
+[feature.gui_pyside6.pypi-dependencies]
+qtawesome = ">=1.4.0"
+pyqtgraph = "*"
+qasync = "*"
+bluesky-widgets = "*"
+pydm = ">=1.29.0"
+pyside6 = ">=6.9.3, <7"
 
-# [feature.gui_pyside6.tasks]
-# firefly = "firefly"
+[feature.gui_pyside6.tasks]
+firefly = "firefly"
 
-# [feature.gui_pyside6.activation.env]
-# QT_API = "pyside6"
+[feature.gui_pyside6.activation.env]
+QT_API = "pyside6"
 
 # [feature.designer.dependencies]
 # python = "3.10.*"
