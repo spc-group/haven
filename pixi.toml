@@ -172,6 +172,7 @@ qasync = "*"
 bluesky-widgets = "*"
 pydm = ">=1.29.0"
 pyside6 = ">=6.9.3, <7"
+chemformula = ">=1.5.1, <2"
 
 [feature.gui_pyside6.tasks]
 firefly = "firefly"

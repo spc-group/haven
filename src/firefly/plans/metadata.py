@@ -1,7 +1,9 @@
+from enum import StrEnum
 from functools import partial
 from pathlib import Path
 from typing import Any
 
+from chemformula import ChemFormula
 from qtpy import QtWidgets, uic
 from qtpy.QtCore import QTimer, Signal
 from qtpy.QtWidgets import QWidget
@@ -10,6 +12,13 @@ from firefly.display import SampleMetadata
 from firefly.plans.util import is_valid_value
 
 DEBOUNCE_INTERVAL_MS = 500
+
+
+class Color(StrEnum):
+    """Taken from Bootstrap 5 Alert components."""
+
+    RED = "rgb(132, 32, 41)"
+    GREEN = "rgb(15, 81, 50)"
 
 
 class MetadataWidget(QWidget):
@@ -38,6 +47,10 @@ class MetadataWidget(QWidget):
         self.ui.standard_check_box.toggled.connect(
             partial(self.change_sample_metadata, key="is_standard")
         )
+        self.ui.formula_combo_box.currentTextChanged.connect(
+            self.validate_chemical_formula
+        )
+        self.validate_chemical_formula(self.ui.formula_combo_box.currentText())
         # Debounce the shared metadata input fields otherwise they
         # update too often and kill responsiveness
         self.debounce_timer = QTimer()
@@ -45,6 +58,28 @@ class MetadataWidget(QWidget):
         self.debounce_timer.setInterval(DEBOUNCE_INTERVAL_MS)
         self.debounce_timer.timeout.connect(self.emit_changed_metadata)
         self._pending_md_changes = {}
+
+    def validate_chemical_formula(self, formula: str):
+        if formula == "":
+            self.ui.formula_success_label.setText("")
+            self.ui.formula_result_label.setText("")
+            return
+        try:
+            parsed = ChemFormula(formula)
+        except (ValueError, AssertionError) as exc:
+            self.ui.formula_success_label.setText("×")
+            self.ui.formula_success_label.setStyleSheet(f"color: {Color.RED}")
+            self.ui.formula_result_label.setText("<Error>")
+            self.ui.formula_result_label.setStyleSheet(f"color: {Color.RED}")
+            self.ui.formula_result_label.setToolTip(
+                f"This formula cannot be parsed.\n\n{str(exc)}"
+            )
+        else:
+            self.ui.formula_success_label.setText("✓")
+            self.ui.formula_success_label.setStyleSheet(f"color: {Color.GREEN}")
+            self.ui.formula_result_label.setText(parsed.unicode)
+            self.ui.formula_result_label.setStyleSheet(f"color: {Color.GREEN}")
+            self.ui.formula_result_label.setToolTip("This formula can be parsed.")
 
     def change_sample_metadata(self, value: str | bool, key: str):
         self._pending_md_changes[key] = value
