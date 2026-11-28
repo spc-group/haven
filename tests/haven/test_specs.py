@@ -67,7 +67,9 @@ def test_weighted_duration():
         E0=8730,
     )
     (frame,) = region.calculate()
-    np.testing.assert_almost_equal(frame.duration, [2, 2.5, 3, 3.5, 4])
+    np.testing.assert_almost_equal(
+        frame.duration, [1.0, 1.0, 1.0714286, 1.25, 1.4285714]
+    )
 
 
 # -----------------------------------------------------------------------------

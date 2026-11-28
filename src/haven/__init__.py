@@ -19,14 +19,7 @@ from ._tiled_writer import TiledWriter, tiled_writer  # noqa: F401
 
 #  Top-level imports
 from .bss import BssApi  # noqa: F401
-from .constants import edge_energy  # noqa: F401
-from .energy_ranges import (  # noqa: F401
-    ERange,
-    KRange,
-    energy_to_wavenumber,
-    merge_ranges,
-    wavenumber_to_energy,
-)
+from .constants import edge_energy as edge_energy
 from .iconfig import HavenConfig as HavenConfig
 from .iconfig import load_config as load_config
 from .instrument import beamline  # noqa: F401
@@ -41,6 +34,8 @@ from .preprocessors import (  # noqa: F401
     open_shutters_wrapper,
 )
 from .run_engine import run_engine  # noqa: F401
+from .units import energy_to_wavenumber as energy_to_wavenumber
+from .units import wavenumber_to_energy as wavenumber_to_energy
 from .utils import sanitize_name  # noqa: F401
 
 # -----------------------------------------------------------------------------

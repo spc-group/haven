@@ -22,7 +22,50 @@ h = (
     * ureg.electron_volt
     / ureg.hertz
 )
+hbar = constants.hbar * ureg.joule * ureg.second
 c = constants.c * ureg.meter / ureg.second
+
+# Calculate the conversion coefficient from k -> eV
+m_e = (
+    constants.physical_constants["electron mass energy equivalent in MeV"][0]
+    * 1e6
+    * ureg.electron_volt
+)
+ALPHA = hbar**2 * c**2 / 2 / m_e
+ALPHA = ALPHA.to("electron_volt * angstrom * angstrom").magnitude
+
+
+def energy_to_wavenumber(energy: float, relative_to: float = 0.0):
+    """Convert a wavenumber (eV) to energy (Å⁻).
+
+    *relative_to* can be used to calculate step sizes, e.g
+    ``wavenumber_to_energy(700, relative_to=50)`` calculates the size
+    in eV of the step between 50 eV and 70 eV.
+
+    """
+    kref = np.sqrt(relative_to / ALPHA)
+    k_squared = energy / ALPHA
+    if isinstance(k_squared, float):
+        # Scalars
+        k_squared = max(0, k_squared)
+    else:
+        # Arrays
+        k_squared[k_squared < 0] = 0
+    k = np.sqrt(k_squared)
+    return k - kref
+
+
+def wavenumber_to_energy(wavenumber: float, relative_to: float = 0.0):
+    """Convert a wavenumber (Å⁻) to energy (eV).
+
+    *relative_to* can be used to calculate step sizes, e.g
+    ``wavenumber_to_energy(2.5, relative_to=2.0)`` calculates the size
+    in eV of the step between 2.0Å⁻ and 2.5Å⁻.
+
+    """
+    E = wavenumber**2 * ALPHA
+    E0 = relative_to**2 * ALPHA
+    return E - E0
 
 
 def energy_to_wavelength(energy: Quantity) -> Quantity:

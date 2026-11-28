@@ -2,7 +2,7 @@ import logging
 import math
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import astuple, dataclass
 from enum import IntEnum
 from functools import partial
 from typing import Any
@@ -25,13 +25,8 @@ from xraydb.xraydb import XrayDB
 from firefly.exceptions import UnknownAbsorptionEdge
 from firefly.plans import display
 from firefly.plans.regions import RegionsManager
-from haven.energy_ranges import (
-    ERange,
-    KRange,
-    energy_to_wavenumber,
-    merge_ranges,
-    wavenumber_to_energy,
-)
+from haven.plans import XAFSRegion, regions_to_scanspec
+from haven.units import energy_to_wavenumber, wavenumber_to_energy
 
 log = logging.getLogger(__name__)
 
@@ -59,7 +54,6 @@ class XafsRegionsManager(RegionsManager):
         step_label: QLabel
         exposure_time_spin_box: QDoubleSpinBox
         k_space_checkbox: QCheckBox
-        weight_spin_box: QDoubleSpinBox
 
     @dataclass(frozen=True, eq=True)
     class Region:
@@ -69,25 +63,20 @@ class XafsRegionsManager(RegionsManager):
         num: int
         exposure_time: float
         domain: Domain
-        weight: float
 
         @property
         def energy_range(self):
             if self.domain == Domain.WAVENUMBER:
-                return KRange(
-                    start=self.start,
-                    stop=self.stop,
-                    num=self.num,
-                    exposure=self.exposure_time,
-                    weight=self.weight,
-                )
+                domain = "k"
             else:
-                return ERange(
-                    start=self.start,
-                    stop=self.stop,
-                    num=self.num,
-                    exposure=self.exposure_time,
-                )
+                domain = "E"
+            return XAFSRegion(
+                domain,
+                start=self.start,
+                stop=self.stop,
+                num=self.num,
+                exposure=self.exposure_time,
+            )
 
     async def add_row(self):
         row = await super().add_row()
@@ -109,10 +98,6 @@ class XafsRegionsManager(RegionsManager):
         k_space_checkbox = QCheckBox()
         k_space_checkbox.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Preferred)
         k_space_checkbox.setEnabled(True)
-        # Weight factor box
-        weight_spin_box = QDoubleSpinBox()
-        weight_spin_box.setDecimals(1)
-        weight_spin_box.setEnabled(False)
 
         # Apply validation criteria
         for spinbox in [start_spin_box, stop_spin_box]:
@@ -133,7 +118,6 @@ class XafsRegionsManager(RegionsManager):
         num_points_spin_box.valueChanged.connect(self.regions_changed)
         exposure_time_spin_box.valueChanged.connect(self.regions_changed)
         k_space_checkbox.stateChanged.connect(self.regions_changed)
-        weight_spin_box.valueChanged.connect(self.regions_changed)
         update_step_size = partial(self.update_step_size, row=row)
         start_spin_box.valueChanged.connect(update_step_size)
         stop_spin_box.valueChanged.connect(update_step_size)
@@ -146,7 +130,6 @@ class XafsRegionsManager(RegionsManager):
             step_label,
             exposure_time_spin_box,
             k_space_checkbox,
-            weight_spin_box,
         ]
 
     def widgets_to_region(self, widgets: WidgetSet) -> Region:
@@ -158,21 +141,7 @@ class XafsRegionsManager(RegionsManager):
             num=widgets.num_points_spin_box.value(),
             exposure_time=widgets.exposure_time_spin_box.value(),
             domain=widgets.k_space_checkbox.isChecked(),
-            weight=widgets.weight_spin_box.value(),
         )
-
-    def enable_row_widgets(self, enabled: bool, *, row: int):
-        """Enable/disable the widgets in a row of the layout.
-
-        Excludes the checkbox used to enable/disable the rest of the
-        row.
-
-        """
-        super().enable_row_widgets(enabled=enabled, row=row)
-        # Weight spin box should respect the previous k-space decision
-        widgets = self.row_widgets(row=row)
-        if enabled:
-            widgets.weight_spin_box.setEnabled(widgets.k_space_checkbox.isChecked())
 
     def set_domain(self, domain: Domain, *, row: int):
         """Set up the UI to be in either energy (eV) or wavenumber (Å⁻) units."""
@@ -188,8 +157,6 @@ class XafsRegionsManager(RegionsManager):
         )
         for widget in double_widgets:
             widget.setSuffix(f" {suffix}")
-        # Disable weight box when k is not selected
-        widgets.weight_spin_box.setEnabled(domain == Domain.WAVENUMBER)
         self.update_step_size(row=row)
 
     def update_wavenumber_energy(self, is_k_checked: bool, row: int):
@@ -332,7 +299,13 @@ class XafsScanDisplay(display.PlanDisplay):
         energy_ranges = [
             region.energy_range for region in self.regions if region.is_active
         ]
-        _, exposures = merge_ranges(*energy_ranges, sort=True)
+        spec = regions_to_scanspec(
+            energy_ranges,
+            E0=self.E0 or 0,
+            axes=["energy"],
+            k_weight=self.ui.k_weight_spinbox.value(),
+        )
+        exposures = spec.calculate()[0].duration
         time_per_scan = sum(exposures)
         num_scan_repeat = self.ui.spinBox_repeat_scan_num.value()
         total_time = num_scan_repeat * time_per_scan
@@ -377,12 +350,13 @@ class XafsScanDisplay(display.PlanDisplay):
         detectors = self.ui.detectors_list.selected_detectors()
         detector_names = [detector.name for detector in detectors]
         regions = [region for region in self.regions if region.is_active]
-        energy_ranges = [region.energy_range.astuple() for region in regions]
+        energy_ranges = [astuple(region.energy_range) for region in regions]
         E0 = self.edge_name if self.edge_name != "" else self.E0
         # Additional metadata
         md = {**self.plan_metadata()}
         args = (detector_names, *energy_ranges)
         kwargs: dict[str, Any] = {
+            "k_weight": self.ui.k_weight_spinbox.value(),
             "md": md,
         }
         if self.use_edge_checkbox.isChecked():

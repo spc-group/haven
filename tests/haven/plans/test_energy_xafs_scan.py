@@ -5,7 +5,6 @@ from ophyd_async.core import set_mock_value
 
 from haven.devices import AxilonMonochromator as Monochromator
 from haven.devices import PlanarUndulator
-from haven.energy_ranges import ERange, KRange, from_tuple
 from haven.plans._energy_scan import energy_scan_from_scanspec
 from haven.plans._xafs_scan import XAFSRegion, regions_to_scanspec, xafs_scan
 
@@ -61,7 +60,7 @@ def test_single_range(mono, ion_chamber):
     expected_exposures = np.asarray([1.0])
     plan = xafs_scan(
         [ion_chamber],
-        # (start, stop, num_points, time)
+        # (start, stop, num_points)
         ("E", -10, 0, 11, 1),
         E0=E0,
         energy_devices=[mono],
@@ -146,36 +145,35 @@ def test_exafs_k_range(mono, ion_chamber):
         10746.75649375,
     ]
     expected_exposures = [
-        0.9546200004233245,
-        1.096108361047336,
-        1.2213139371625537,
-        1.3348265531735535,
-        1.4394152010475811,
-        1.5369028319827143,
-        1.6285651687624112,
-        1.715336323540024,
-        1.797924608209554,
-        1.8768822794078308,
-        1.9526498110784685,
-        2.025585218808246,
-        2.095984177565301,
-        2.1640942369854783,
-        2.230125122163197,
-        2.294256361972889,
-        2.3566430464545807,
-        2.417420245292986,
-        2.4767064493601274,
-        2.534606287029943,
-        2.5912126937403963,
-        2.646608663582704,
-        2.7008686773148898,
-        2.754059876990757,
-        2.8062430400804557,
+        0.75,
+        0.79771144,
+        0.86021511,
+        0.91847512,
+        0.97325384,
+        1.02510952,
+        1.07446546,
+        1.1216517,
+        1.16693146,
+        1.2105187,
+        1.25259013,
+        1.29329367,
+        1.33275467,
+        1.37108042,
+        1.4083636,
+        1.44468492,
+        1.4801152,
+        1.51471697,
+        1.54854577,
+        1.5816512,
+        1.61407776,
+        1.64586558,
+        1.67705098,
     ]
     scan = xafs_scan(
         [ion_chamber],
-        XAFSRegion("k", 1.6200877248145786, 14, num=25, exposure=0.75, k_weight=0.5),
+        XAFSRegion("k", 1.6200877248145786, 14, num=25, exposure=0.75),
         E0=E0,
+        k_weight=0.5,
         energy_devices=[mono],
     )
     # Check that the mono motor is moved to the correct positions
@@ -200,11 +198,11 @@ def test_named_E0(mono, ion_chamber):
             np.arange(8334, 8344, step=1),
         ]
     )
-    expected_exposures = np.asarray([0.5, 1.0])
+    expected_exposures = np.asarray([0.5])
     scan = xafs_scan(
         [ion_chamber],
         XAFSRegion("E", -10, 0, 6, exposure=0.5),
-        XAFSRegion("E", 0, 10, 11, exposure=1.0),
+        XAFSRegion("E", 0, 10, 11, exposure=0.5),
         E0="Ni_K",
         energy_devices=[mono.energy],
     )
@@ -423,26 +421,18 @@ async def test_document_plan_args(mono):
     assert not any([isinstance(arg, np.ndarray) for arg in ranges])
 
 
-def test_from_tuple():
-    assert from_tuple(ERange(3, 9, 13)) == ERange(start=3, stop=9, num=13)
-    assert from_tuple(("E", 10, 15, 21)) == ERange(10, 15, 21)
-    assert from_tuple(("K", 4, 12, 81, 1.0, 1)) == KRange(
-        start=4, stop=12, num=81, exposure=1.0, weight=1
-    )
-    assert from_tuple((10, 15, 21, 1.5)) == ERange(
-        start=10, stop=15, num=21, exposure=1.5
-    )
-
-
 def test_regions_to_scanspec():
     spec = regions_to_scanspec(
-        [XAFSRegion("E", -10, 30, 3, 0.5), XAFSRegion("E", 40, 70, 2, 1.5, 1)],
+        [
+            XAFSRegion("E", -10, 30, 3, exposure=0.5),
+            XAFSRegion("E", 40, 70, 2, exposure=0.5),
+        ],
         E0=8730,
         axes=["x"],
     )
     (frame,) = spec.calculate()
     np.testing.assert_equal(frame.midpoints["x"], [8720, 8740, 8760, 8770, 8800])
-    assert np.all(frame.duration[3:] > 0.5)
+    assert np.all(frame.duration == 0.5)
 
 
 def test_scanspec_duplicates_removed(mono):

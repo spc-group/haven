@@ -78,7 +78,12 @@ class PlanDisplay(PlanStubDisplay):
 
     """
 
-    scan_repetitions: int = 1
+    @property
+    def scan_repetitions(self):
+        try:
+            return self.ui.spinBox_repeat_scan_num.value()
+        except AttributeError:
+            return 1
 
     def customize_ui(self):
         super().customize_ui()

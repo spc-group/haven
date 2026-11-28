@@ -28,7 +28,8 @@ from ._robot_transfer_sample import robot_transfer_sample  # noqa: F401
 from ._set_energy import set_energy  # noqa: F401
 from ._shutters import close_shutters, open_shutters  # noqa: F401
 from ._xafs_scan import XAFSRegion as XAFSRegion
-from ._xafs_scan import xafs_scan
+from ._xafs_scan import regions_to_scanspec as regions_to_scanspec
+from ._xafs_scan import xafs_scan as xafs_scan
 
 
 def chain(*decorators):

@@ -7,7 +7,7 @@ from pydantic.dataclasses import dataclass
 from scanspec.core import Axis, Dimension, StrictConfig
 from scanspec.specs import Line, Spec
 
-from .energy_ranges import energy_to_wavenumber, wavenumber_to_energy
+from .units import energy_to_wavenumber, wavenumber_to_energy
 
 
 @dataclass(config=StrictConfig)
@@ -43,6 +43,13 @@ class WavenumberRegion(Line[Axis]):
         line = super()._line_from_indexes(indexes)
         line = {ax: wavenumber_to_energy(vals) + self.E0 for ax, vals in line.items()}
         return line
+
+
+K_MIN = 2.8
+"""The start of the what we consider EXAFS for k-weighting.
+
+Chosen arbitrarily.
+"""
 
 
 @dataclass(config=StrictConfig)
@@ -91,15 +98,10 @@ class KWeighted(Spec[Axis]):
             )
             Es = next(iter(dimensions[-1].midpoints.values()))
             # Apply any k-dependence to the duration
-            if self.k_weight == 0:
-                dimensions[-1].duration = base_durations
-            elif np.any(Es < self.E0):
-                raise ValueError(
-                    f"Cannot apply k-weight to energies below E0 {self.E0}."
-                )
-            else:
-                ks = energy_to_wavenumber(Es - self.E0)
-                dimensions[-1].duration = base_durations * ks**self.k_weight
+            ks = energy_to_wavenumber(Es - self.E0)
+            ks[ks < K_MIN] = K_MIN
+            durations = base_durations * (ks / K_MIN) ** self.k_weight
+            dimensions[-1].duration = durations
             return dimensions
         else:
             # Had to do it like this otherwise it will complain about typing

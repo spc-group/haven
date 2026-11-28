@@ -55,7 +55,7 @@ async def test_time_calculator(display, xspress, ion_chamber):
     # Convert to k space
     widgets.k_space_checkbox.setChecked(True)
     widgets.num_points_spin_box.setValue(3)
-    widgets.weight_spin_box.setValue(2)
+    display.ui.k_weight_spinbox.setValue(2)
     # Disable the third region
     display.regions.row_widgets(3).active_checkbox.setChecked(False)
     # Set other widgets
@@ -64,11 +64,11 @@ async def test_time_calculator(display, xspress, ion_chamber):
     await display.update_total_time()
     assert (
         display.ui.scan_duration_label.text()
-        == f"0{HALF_SPACE}h 0{HALF_SPACE}m 31{HALF_SPACE}s"
+        == f"0{HALF_SPACE}h 0{HALF_SPACE}m 47{HALF_SPACE}s"
     )
     assert (
         display.ui.total_duration_label.text()
-        == f"0{HALF_SPACE}h 1{HALF_SPACE}m 31{HALF_SPACE}s"
+        == f"0{HALF_SPACE}h 2{HALF_SPACE}m 19{HALF_SPACE}s"
     )
 
 
@@ -138,13 +138,14 @@ async def test_plan_energies_k_mixed(display):
     # Convert to k space
     widgets.k_space_checkbox.setChecked(True)
     widgets.num_points_spin_box.setValue(3)
-    widgets.weight_spin_box.setValue(2)
+    display.k_weight_spinbox.setValue(2)
     args, kwargs = display.plan_args()
     detectors, *energy_ranges = args
     assert energy_ranges == [
         ("E", -20.0, 40.0, 7, 1.0),
-        ("K", 3.6226, 14.4905, 3, 1.0, 2),
+        ("k", 3.6226, 14.4905, 3, 1.0),
     ]
+    assert kwargs["k_weight"] == 2.0
 
 
 async def test_plan_metadata(display):
@@ -230,19 +231,16 @@ async def test_region_domain(display):
     assert widgets.start_spin_box.suffix() == " eV"
     assert widgets.stop_spin_box.suffix() == " eV"
     assert widgets.step_label.text()[-3:] == f"{HALF_SPACE}eV"
-    assert not widgets.weight_spin_box.isEnabled()
     widgets.k_space_checkbox.setChecked(True)
     display.regions.set_domain(domain=Domain.WAVENUMBER, row=1)
     assert widgets.start_spin_box.suffix() == " Å⁻"
     assert widgets.stop_spin_box.suffix() == " Å⁻"
     assert widgets.step_label.text()[-3:] == f"{HALF_SPACE}Å⁻"
-    assert widgets.weight_spin_box.isEnabled()
     widgets.k_space_checkbox.setChecked(False)
     display.regions.set_domain(domain=Domain.ENERGY, row=1)
     assert widgets.start_spin_box.suffix() == " eV"
     assert widgets.stop_spin_box.suffix() == " eV"
     assert widgets.step_label.text()[-3:] == f"{HALF_SPACE}eV"
-    assert not widgets.weight_spin_box.isEnabled()
 
 
 async def test_enable_row_widgets(display):
@@ -250,11 +248,9 @@ async def test_enable_row_widgets(display):
     await display.regions.set_region_count(1)
     widgets = display.regions.row_widgets(1)
     display.regions.set_domain(Domain.ENERGY, row=1)
-    assert not widgets.weight_spin_box.isEnabled()
     # Toggle all the widgets in the row
     display.regions.enable_row_widgets(False, row=1)
     display.regions.enable_row_widgets(True, row=1)
-    assert not widgets.weight_spin_box.isEnabled()
 
 
 async def test_update_devices(display, sim_registry):
