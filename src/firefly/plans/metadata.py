@@ -66,7 +66,7 @@ class MetadataWidget(QWidget):
             return
         try:
             parsed = ChemFormula(formula)
-        except (ValueError, AssertionError) as exc:
+        except (ValueError, AssertionError, ZeroDivisionError) as exc:
             self.ui.formula_success_label.setText("×")
             self.ui.formula_success_label.setStyleSheet(f"color: {Color.RED}")
             self.ui.formula_result_label.setText("<Error>")

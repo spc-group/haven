@@ -34,6 +34,7 @@ def test_update_sample_metadata(widget):
 formulae = [
     ("Ni(OH)2", True, "Ni(OH)₂"),
     ("Ni(OH2", False, "<Error>"),
+    ("Ni0.", False, "<Error>"),
 ]
 
 
