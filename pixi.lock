@@ -187,6 +187,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/00/2344469e2084fb287c2e0b57b72910309874c3245463acd6cf5e3db69324/appdirs-1.4.4-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -239,7 +240,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl
@@ -293,7 +293,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -451,6 +450,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/47/c9bd343bde5fac1edde34f07c4e6625169af4b57788d31ec5313dac8226d/bluesky_queueserver_api-0.0.14-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -666,6 +666,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3d/90/aef29aaef66c319605c74206d009e13e04339e54397a119de9c02faf66ca/anyqt-0.2.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -723,7 +724,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/18/36503ea63e1ecd0a95590d7b6b8b7d227a1e4541a154e1612a231def1bdc/graphemeu-0.7.2-py3-none-any.whl
@@ -787,7 +787,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/86/4e/0bab75490ca4b85fad8388739c7ebc71d9db553f8c69e39943ee8db0aaae/scikit_learn-1.9.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -966,6 +965,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/47/c9bd343bde5fac1edde34f07c4e6625169af4b57788d31ec5313dac8226d/bluesky_queueserver_api-0.0.14-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -1276,6 +1276,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/8a/a7474cb173c900a8b0ad7670fda538fef7f9214f5774978260aa5f4f1cc6/emmet_core-0.88.3-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3d/5f/d52a6ffd1e6bc0516674c85fbbe2ec9e646ff0fcd443e9b54b49e2866cfc/pymatgen_core-2026.10.31-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -1338,7 +1339,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/64/d3/7830176f4f050f16ccb83918fbe1087814e1292094f3fdc5a4f58fc70cad/vispy-0.17.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/ce/8e4f617b15f9f1e7589a4075f0a1fb5872ad003b92d3b508b81ed4ab1cdc/deltalake-1.5.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
@@ -1398,7 +1398,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/86/4e/0bab75490ca4b85fad8388739c7ebc71d9db553f8c69e39943ee8db0aaae/scikit_learn-1.9.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -1582,6 +1581,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ee/5d/f7e0c4e1b26ba87dbc59646c2e3de2700c1b72aeb699d7247015a86a127f/arro3_core-0.9.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ee/de/c9df76a63d82203a335b2ab02e5a976758747c9a5960b096dbc00c22f8eb/botocore-1.44.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -1788,6 +1788,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/00/2344469e2084fb287c2e0b57b72910309874c3245463acd6cf5e3db69324/appdirs-1.4.4-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -1840,7 +1841,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl
@@ -1894,7 +1894,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -2052,6 +2051,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/47/c9bd343bde5fac1edde34f07c4e6625169af4b57788d31ec5313dac8226d/bluesky_queueserver_api-0.0.14-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -2238,6 +2238,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3d/90/aef29aaef66c319605c74206d009e13e04339e54397a119de9c02faf66ca/anyqt-0.2.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -2294,7 +2295,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/18/36503ea63e1ecd0a95590d7b6b8b7d227a1e4541a154e1612a231def1bdc/graphemeu-0.7.2-py3-none-any.whl
@@ -2358,7 +2358,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/86/4e/0bab75490ca4b85fad8388739c7ebc71d9db553f8c69e39943ee8db0aaae/scikit_learn-1.9.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -2536,6 +2535,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -2814,6 +2814,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3d/90/aef29aaef66c319605c74206d009e13e04339e54397a119de9c02faf66ca/anyqt-0.2.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/51/d4db610ef29373b879047326cbf6fa98b6c1969d6f6dc423279de2b1be2c/requests_toolbelt-1.0.0-py2.py3-none-any.whl
@@ -2878,7 +2879,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/18/36503ea63e1ecd0a95590d7b6b8b7d227a1e4541a154e1612a231def1bdc/graphemeu-0.7.2-py3-none-any.whl
@@ -2946,7 +2946,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/86/4e/0bab75490ca4b85fad8388739c7ebc71d9db553f8c69e39943ee8db0aaae/scikit_learn-1.9.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -3136,6 +3135,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -3349,6 +3349,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3b/00/2344469e2084fb287c2e0b57b72910309874c3245463acd6cf5e3db69324/appdirs-1.4.4-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3b/41/014d40e2b08a5d9d9058ed4967ad992657c203ce0c292ded97364ee7b82a/opentelemetry_instrumentation-0.66b2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl
@@ -3401,7 +3402,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/66/9d/c5731f6e3608663d4d3656fd8d3aecee8b509c3082818f5a13eae925baea/redis-8.1.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/67/bd/6bf33ed31521c565931c037e9e81bac47c1acb000e850c6e24220e2a0c00/opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/68/db/fc91b503b3ec66cf242d83c799388285ea5f0ee238435d53dd9c1a8648a9/asyncpg-0.32.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl
@@ -3455,7 +3455,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/85/e8/9396cf11a60f80175bb3c5c1d498d84e87b7af653ab4ea001acf821a3981/pyside6_essentials-6.9.3-cp39-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/6e/caea55c1039d5189c43d03799a3fd781f9959d8e540363bdada64c1f82db/pyqt5_sip-12.20.1-cp314-cp314-manylinux_2_5_x86_64.manylinux1_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/87/c7/b5c8015d823bfda1a346adb2c634a2101d50bb75d421eb6dcb31acd25ebc/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/88/73/6a2087c72975cfc07394623bca8d17654342ea4055ae368deafe5a81a542/soupsieve-4.1-py3-none-any.whl
@@ -3613,6 +3612,7 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/ed/47/c9bd343bde5fac1edde34f07c4e6625169af4b57788d31ec5313dac8226d/bluesky_queueserver_api-0.0.14-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ed/c9/d7977eaacb9df673210491da99e6a247e93df98c715fc43fd136ce1d3d33/arrow-1.4.0-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/80/c6dbf1f8d14fbb5615d2e99b798d61b76eb937f09e1e948d0e8aaf8873b2/ophyd-1.11.2-py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/ef/a5/6f8099d9a5a02ddff89e5c85875df3465054845b0920fb0703fbdf8dd2ec/duckdb-1.5.6-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/ef/af/4fbc8cab944db5d21b7e2a5b8e9211a03a79852b1157e2c102fcc61ac440/pandocfilters-1.5.1-py2.py3-none-any.whl
@@ -6683,7 +6683,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/ipython?source=compressed-mapping
+  - pkg:pypi/ipython?source=hash-mapping
   run_exports: {}
   size: 751660
   timestamp: 1793618917896
@@ -8963,6 +8963,30 @@ packages:
   version: 0.2.2
   sha256: 547f74656d516a0cba5a03c0e5e7f43a295038be6e6160e9de904abc871c50cc
   requires_python: '>=3.6'
+- pypi: https://files.pythonhosted.org/packages/3e/88/5f3a3448605859bb0bfc96fd6b76914a46c20552a079b6c1d7b42c4a8aa7/bluesky_tiled_plugins-2.0.16-py3-none-any.whl
+  name: bluesky-tiled-plugins
+  version: 2.0.16
+  sha256: 125e532b7da653844bd0bf2a481fb2437740e271eaa061a45d70db0d8a941879
+  requires_dist:
+  - dask
+  - event-model
+  - httpx2
+  - mongoquery
+  - ndindex
+  - numpy
+  - pandas
+  - pyarrow
+  - pytz
+  - tiled[minimal-client]>=0.2.22
+  - tzlocal
+  - xarray
+  - awkward>=2.4.3 ; extra == 'all'
+  - matplotlib ; extra == 'all'
+  - ragged ; extra == 'all'
+  - matplotlib ; extra == 'plotting'
+  - awkward>=2.4.3 ; extra == 'ragged'
+  - ragged ; extra == 'ragged'
+  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/3e/9a/b697530a882588a84db616580f2ba5d1d515c815e11c30d219145afeec87/minio-7.2.20-py3-none-any.whl
   name: minio
   version: 7.2.20
@@ -9951,212 +9975,6 @@ packages:
   - opentelemetry-api==1.45.2
   - typing-extensions>=4.5.0
   requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/68/98/d9a3d4bd5cea3f64a82aa9dfddeea1ec10d3aa7a9450da21f3a774c3d0ec/tiled-0.2.21-py3-none-any.whl
-  name: tiled
-  version: 0.2.21
-  sha256: de34646b0d3463cad4849decdec71bb86b3fbb4679be6bd26da9d4665bdc21b5
-  requires_dist:
-  - httpx2>=2.0.0
-  - json-merge-patch
-  - jsonpatch
-  - jsonschema
-  - msgpack>=1.0.0
-  - orjson
-  - platformdirs
-  - pydantic-settings>=2,<2.12.0
-  - pydantic>=2,<3
-  - pyyaml
-  - typer
-  - adbc-driver-manager ; extra == 'all'
-  - adbc-driver-postgresql ; extra == 'all'
-  - adbc-driver-sqlite ; extra == 'all'
-  - aiofiles ; extra == 'all'
-  - aiosqlite ; extra == 'all'
-  - alembic ; extra == 'all'
-  - anyio ; extra == 'all'
-  - asgi-correlation-id ; extra == 'all'
-  - asyncpg>=0.28 ; extra == 'all'
-  - awkward>=2.4.3 ; extra == 'all'
-  - blosc2 ; extra == 'all'
-  - cachetools ; extra == 'all'
-  - canonicaljson ; extra == 'all'
-  - dask ; extra == 'all'
-  - dask[array] ; extra == 'all'
-  - dask[dataframe] ; extra == 'all'
-  - duckdb!=1.4.0,<2 ; extra == 'all'
-  - entrypoints ; extra == 'all'
-  - fastapi>=0.132.0 ; extra == 'all'
-  - h5netcdf ; extra == 'all'
-  - h5py ; extra == 'all'
-  - hdf5plugin ; extra == 'all'
-  - jinja2 ; extra == 'all'
-  - jmespath ; extra == 'all'
-  - lz4 ; extra == 'all'
-  - minio ; extra == 'all'
-  - ndindex ; extra == 'all'
-  - numba>=0.59.0 ; extra == 'all'
-  - numcodecs ; extra == 'all'
-  - numpy ; extra == 'all'
-  - obstore ; extra == 'all'
-  - openpyxl ; extra == 'all'
-  - opentelemetry-exporter-otlp-proto-http ; extra == 'all'
-  - opentelemetry-instrumentation-asyncpg ; extra == 'all'
-  - opentelemetry-instrumentation-dbapi ; extra == 'all'
-  - opentelemetry-instrumentation-fastapi ; extra == 'all'
-  - opentelemetry-instrumentation-httpx>=0.65b0 ; extra == 'all'
-  - opentelemetry-instrumentation-redis ; extra == 'all'
-  - opentelemetry-sdk ; extra == 'all'
-  - packaging ; extra == 'all'
-  - pandas<3 ; extra == 'all'
-  - pillow ; extra == 'all'
-  - prometheus-client ; extra == 'all'
-  - pyarrow>=14.0.1 ; extra == 'all'
-  - pyjwt[crypto]>=2.15.1 ; extra == 'all'
-  - python-dateutil ; extra == 'all'
-  - python-multipart ; extra == 'all'
-  - ragged ; extra == 'all'
-  - redis ; extra == 'all'
-  - rich ; extra == 'all'
-  - sparse>=0.15.5 ; extra == 'all'
-  - sqlalchemy[asyncio]>=2 ; extra == 'all'
-  - stamina ; extra == 'all'
-  - starlette>=0.48.0 ; extra == 'all'
-  - strawberry-graphql[fastapi]>=0.315.3 ; extra == 'all'
-  - tifffile ; extra == 'all'
-  - uvicorn[standard] ; extra == 'all'
-  - watchfiles ; extra == 'all'
-  - xarray ; extra == 'all'
-  - zarr ; extra == 'all'
-  - zstandard ; extra == 'all'
-  - dask[array] ; extra == 'array'
-  - numpy ; extra == 'array'
-  - awkward>=2.4.3 ; extra == 'client'
-  - blosc2 ; extra == 'client'
-  - dask[array] ; extra == 'client'
-  - dask[dataframe] ; extra == 'client'
-  - entrypoints ; extra == 'client'
-  - lz4 ; extra == 'client'
-  - ndindex ; extra == 'client'
-  - numba>=0.59.0 ; extra == 'client'
-  - numpy ; extra == 'client'
-  - pandas ; extra == 'client'
-  - pyarrow>=14.0.1 ; extra == 'client'
-  - ragged ; extra == 'client'
-  - rich ; extra == 'client'
-  - sparse>=0.15.5 ; extra == 'client'
-  - stamina ; extra == 'client'
-  - watchfiles ; extra == 'client'
-  - websockets ; extra == 'client'
-  - xarray ; extra == 'client'
-  - zstandard ; extra == 'client'
-  - blosc2 ; extra == 'compression'
-  - lz4 ; extra == 'compression'
-  - zstandard ; extra == 'compression'
-  - dask[dataframe] ; extra == 'dataframe'
-  - pandas ; extra == 'dataframe'
-  - pyarrow>=14.0.1 ; extra == 'dataframe'
-  - h5netcdf ; extra == 'formats'
-  - h5py ; extra == 'formats'
-  - hdf5plugin ; extra == 'formats'
-  - openpyxl ; extra == 'formats'
-  - pillow ; extra == 'formats'
-  - tifffile ; extra == 'formats'
-  - entrypoints ; extra == 'minimal-client'
-  - rich ; extra == 'minimal-client'
-  - stamina ; extra == 'minimal-client'
-  - watchfiles ; extra == 'minimal-client'
-  - websockets ; extra == 'minimal-client'
-  - aiofiles ; extra == 'minimal-server'
-  - aiosqlite ; extra == 'minimal-server'
-  - alembic ; extra == 'minimal-server'
-  - anyio ; extra == 'minimal-server'
-  - asgi-correlation-id ; extra == 'minimal-server'
-  - cachetools ; extra == 'minimal-server'
-  - canonicaljson ; extra == 'minimal-server'
-  - dask ; extra == 'minimal-server'
-  - fastapi>=0.132.0 ; extra == 'minimal-server'
-  - jinja2 ; extra == 'minimal-server'
-  - jmespath ; extra == 'minimal-server'
-  - numcodecs ; extra == 'minimal-server'
-  - packaging ; extra == 'minimal-server'
-  - prometheus-client ; extra == 'minimal-server'
-  - pyjwt[crypto]>=2.15.1 ; extra == 'minimal-server'
-  - python-dateutil ; extra == 'minimal-server'
-  - python-multipart ; extra == 'minimal-server'
-  - redis ; extra == 'minimal-server'
-  - sqlalchemy[asyncio]>=2 ; extra == 'minimal-server'
-  - starlette>=0.48.0 ; extra == 'minimal-server'
-  - uvicorn[standard] ; extra == 'minimal-server'
-  - zarr ; extra == 'minimal-server'
-  - adbc-driver-manager ; extra == 'server'
-  - adbc-driver-postgresql ; extra == 'server'
-  - adbc-driver-sqlite ; extra == 'server'
-  - aiofiles ; extra == 'server'
-  - aiosqlite ; extra == 'server'
-  - alembic ; extra == 'server'
-  - anyio ; extra == 'server'
-  - asgi-correlation-id ; extra == 'server'
-  - asyncpg>=0.28 ; extra == 'server'
-  - awkward>=2.4.3 ; extra == 'server'
-  - blosc2 ; extra == 'server'
-  - cachetools ; extra == 'server'
-  - canonicaljson ; extra == 'server'
-  - dask ; extra == 'server'
-  - dask[array] ; extra == 'server'
-  - dask[dataframe] ; extra == 'server'
-  - duckdb!=1.4.0,<2 ; extra == 'server'
-  - entrypoints ; extra == 'server'
-  - fastapi>=0.132.0 ; extra == 'server'
-  - h5netcdf ; extra == 'server'
-  - h5py ; extra == 'server'
-  - hdf5plugin ; extra == 'server'
-  - jinja2 ; extra == 'server'
-  - jmespath ; extra == 'server'
-  - lz4 ; extra == 'server'
-  - minio ; extra == 'server'
-  - ndindex ; extra == 'server'
-  - numba>=0.59.0 ; extra == 'server'
-  - numcodecs ; extra == 'server'
-  - numpy ; extra == 'server'
-  - obstore ; extra == 'server'
-  - openpyxl ; extra == 'server'
-  - opentelemetry-exporter-otlp-proto-http ; extra == 'server'
-  - opentelemetry-instrumentation-asyncpg ; extra == 'server'
-  - opentelemetry-instrumentation-dbapi ; extra == 'server'
-  - opentelemetry-instrumentation-fastapi ; extra == 'server'
-  - opentelemetry-instrumentation-httpx>=0.65b0 ; extra == 'server'
-  - opentelemetry-instrumentation-redis ; extra == 'server'
-  - opentelemetry-sdk ; extra == 'server'
-  - packaging ; extra == 'server'
-  - pandas ; extra == 'server'
-  - pillow ; extra == 'server'
-  - prometheus-client ; extra == 'server'
-  - pyarrow>=14.0.1 ; extra == 'server'
-  - pyjwt[crypto]>=2.15.1 ; extra == 'server'
-  - python-dateutil ; extra == 'server'
-  - python-multipart ; extra == 'server'
-  - ragged ; extra == 'server'
-  - redis ; extra == 'server'
-  - sparse>=0.15.5 ; extra == 'server'
-  - sqlalchemy[asyncio]>=2 ; extra == 'server'
-  - stamina ; extra == 'server'
-  - starlette>=0.48.0 ; extra == 'server'
-  - strawberry-graphql[fastapi]>=0.315.3 ; extra == 'server'
-  - tifffile ; extra == 'server'
-  - uvicorn[standard] ; extra == 'server'
-  - websockets ; extra == 'server'
-  - xarray ; extra == 'server'
-  - zarr ; extra == 'server'
-  - zstandard ; extra == 'server'
-  - ndindex ; extra == 'sparse'
-  - numba>=0.59.0 ; extra == 'sparse'
-  - pyarrow>=14.0.1 ; extra == 'sparse'
-  - sparse>=0.15.5 ; extra == 'sparse'
-  - dask[array] ; extra == 'xarray'
-  - pandas ; extra == 'xarray'
-  - pyarrow ; extra == 'xarray'
-  - xarray ; extra == 'xarray'
-  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/68/b9/f44b139096467996b4d85589d9880fd55f0c80a204d298a1b73d0adc2654/scanspec-1.0.0-py3-none-any.whl
   name: scanspec
   version: 1.0.0
@@ -11445,18 +11263,6 @@ packages:
   - wheel ; extra == 'dev'
   - twine ; extra == 'dev'
   requires_python: '>=3.8'
-- pypi: https://files.pythonhosted.org/packages/88/19/8be010ca90145540c6f1da62c68feb2f68d441cd735aa236487c1a302146/bluesky_tiled_plugins-2.0.10-py3-none-any.whl
-  name: bluesky-tiled-plugins
-  version: 2.0.10
-  sha256: c65da62a4d56e601e9423ee3f3d6c3d63b23e6ffccc3dc10ee3c38bcbe9febe8
-  requires_dist:
-  - dask
-  - event-model
-  - mongoquery
-  - pytz
-  - tiled[client]>=0.2.15
-  - tzlocal
-  requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl
   name: starlette
   version: 1.10.0
@@ -14861,6 +14667,212 @@ packages:
   - sphinx-design ; extra == 'dev'
   - tox-direct ; extra == 'dev'
   requires_python: '>=3.8'
+- pypi: https://files.pythonhosted.org/packages/ef/85/182db45973dcc5c586aebbab62230b79b9058fd0fbdd55f1f7fb1fc6e3ea/tiled-0.2.23-py3-none-any.whl
+  name: tiled
+  version: 0.2.23
+  sha256: 449bcc3fd0ca8080f521e484798ac2b696d6e072b7817ea8aa1271cf4d53cb09
+  requires_dist:
+  - httpx2>=2.0.0
+  - json-merge-patch
+  - jsonpatch
+  - jsonschema
+  - msgpack>=1.0.0
+  - orjson
+  - platformdirs
+  - pydantic-settings>=2,<2.12.0
+  - pydantic>=2,<3
+  - pyyaml
+  - typer
+  - adbc-driver-manager ; extra == 'all'
+  - adbc-driver-postgresql ; extra == 'all'
+  - adbc-driver-sqlite ; extra == 'all'
+  - aiofiles ; extra == 'all'
+  - aiosqlite ; extra == 'all'
+  - alembic ; extra == 'all'
+  - anyio ; extra == 'all'
+  - asgi-correlation-id ; extra == 'all'
+  - asyncpg>=0.28 ; extra == 'all'
+  - awkward>=2.4.3 ; extra == 'all'
+  - blosc2 ; extra == 'all'
+  - cachetools ; extra == 'all'
+  - canonicaljson ; extra == 'all'
+  - dask ; extra == 'all'
+  - dask[array] ; extra == 'all'
+  - dask[dataframe] ; extra == 'all'
+  - duckdb!=1.4.0,<2 ; extra == 'all'
+  - entrypoints ; extra == 'all'
+  - fastapi>=0.132.0 ; extra == 'all'
+  - h5netcdf ; extra == 'all'
+  - h5py ; extra == 'all'
+  - hdf5plugin ; extra == 'all'
+  - jinja2 ; extra == 'all'
+  - jmespath ; extra == 'all'
+  - lz4 ; extra == 'all'
+  - minio ; extra == 'all'
+  - ndindex ; extra == 'all'
+  - numba>=0.59.0 ; extra == 'all'
+  - numcodecs ; extra == 'all'
+  - numpy ; extra == 'all'
+  - obstore ; extra == 'all'
+  - openpyxl ; extra == 'all'
+  - opentelemetry-exporter-otlp-proto-http ; extra == 'all'
+  - opentelemetry-instrumentation-asyncpg ; extra == 'all'
+  - opentelemetry-instrumentation-dbapi ; extra == 'all'
+  - opentelemetry-instrumentation-fastapi ; extra == 'all'
+  - opentelemetry-instrumentation-httpx>=0.65b0 ; extra == 'all'
+  - opentelemetry-instrumentation-redis ; extra == 'all'
+  - opentelemetry-sdk ; extra == 'all'
+  - packaging ; extra == 'all'
+  - pandas<3 ; extra == 'all'
+  - pillow ; extra == 'all'
+  - prometheus-client ; extra == 'all'
+  - pyarrow>=14.0.1 ; extra == 'all'
+  - pyjwt[crypto]>=2.15.1 ; extra == 'all'
+  - python-dateutil ; extra == 'all'
+  - python-multipart ; extra == 'all'
+  - ragged ; extra == 'all'
+  - redis ; extra == 'all'
+  - rich ; extra == 'all'
+  - sparse>=0.15.5 ; extra == 'all'
+  - sqlalchemy[asyncio]>=2 ; extra == 'all'
+  - stamina ; extra == 'all'
+  - starlette>=0.48.0 ; extra == 'all'
+  - strawberry-graphql[fastapi]>=0.315.3 ; extra == 'all'
+  - tifffile ; extra == 'all'
+  - uvicorn[standard] ; extra == 'all'
+  - watchfiles ; extra == 'all'
+  - xarray ; extra == 'all'
+  - zarr ; extra == 'all'
+  - zstandard ; extra == 'all'
+  - dask[array] ; extra == 'array'
+  - numpy ; extra == 'array'
+  - awkward>=2.4.3 ; extra == 'client'
+  - blosc2 ; extra == 'client'
+  - dask[array] ; extra == 'client'
+  - dask[dataframe] ; extra == 'client'
+  - entrypoints ; extra == 'client'
+  - lz4 ; extra == 'client'
+  - ndindex ; extra == 'client'
+  - numba>=0.59.0 ; extra == 'client'
+  - numpy ; extra == 'client'
+  - pandas ; extra == 'client'
+  - pyarrow>=14.0.1 ; extra == 'client'
+  - ragged ; extra == 'client'
+  - rich ; extra == 'client'
+  - sparse>=0.15.5 ; extra == 'client'
+  - stamina ; extra == 'client'
+  - watchfiles ; extra == 'client'
+  - websockets ; extra == 'client'
+  - xarray ; extra == 'client'
+  - zstandard ; extra == 'client'
+  - blosc2 ; extra == 'compression'
+  - lz4 ; extra == 'compression'
+  - zstandard ; extra == 'compression'
+  - dask[dataframe] ; extra == 'dataframe'
+  - pandas ; extra == 'dataframe'
+  - pyarrow>=14.0.1 ; extra == 'dataframe'
+  - h5netcdf ; extra == 'formats'
+  - h5py ; extra == 'formats'
+  - hdf5plugin ; extra == 'formats'
+  - openpyxl ; extra == 'formats'
+  - pillow ; extra == 'formats'
+  - tifffile ; extra == 'formats'
+  - entrypoints ; extra == 'minimal-client'
+  - rich ; extra == 'minimal-client'
+  - stamina ; extra == 'minimal-client'
+  - watchfiles ; extra == 'minimal-client'
+  - websockets ; extra == 'minimal-client'
+  - aiofiles ; extra == 'minimal-server'
+  - aiosqlite ; extra == 'minimal-server'
+  - alembic ; extra == 'minimal-server'
+  - anyio ; extra == 'minimal-server'
+  - asgi-correlation-id ; extra == 'minimal-server'
+  - cachetools ; extra == 'minimal-server'
+  - canonicaljson ; extra == 'minimal-server'
+  - dask ; extra == 'minimal-server'
+  - fastapi>=0.132.0 ; extra == 'minimal-server'
+  - jinja2 ; extra == 'minimal-server'
+  - jmespath ; extra == 'minimal-server'
+  - numcodecs ; extra == 'minimal-server'
+  - packaging ; extra == 'minimal-server'
+  - prometheus-client ; extra == 'minimal-server'
+  - pyjwt[crypto]>=2.15.1 ; extra == 'minimal-server'
+  - python-dateutil ; extra == 'minimal-server'
+  - python-multipart ; extra == 'minimal-server'
+  - redis ; extra == 'minimal-server'
+  - sqlalchemy[asyncio]>=2 ; extra == 'minimal-server'
+  - starlette>=0.48.0 ; extra == 'minimal-server'
+  - uvicorn[standard] ; extra == 'minimal-server'
+  - zarr ; extra == 'minimal-server'
+  - adbc-driver-manager ; extra == 'server'
+  - adbc-driver-postgresql ; extra == 'server'
+  - adbc-driver-sqlite ; extra == 'server'
+  - aiofiles ; extra == 'server'
+  - aiosqlite ; extra == 'server'
+  - alembic ; extra == 'server'
+  - anyio ; extra == 'server'
+  - asgi-correlation-id ; extra == 'server'
+  - asyncpg>=0.28 ; extra == 'server'
+  - awkward>=2.4.3 ; extra == 'server'
+  - blosc2 ; extra == 'server'
+  - cachetools ; extra == 'server'
+  - canonicaljson ; extra == 'server'
+  - dask ; extra == 'server'
+  - dask[array] ; extra == 'server'
+  - dask[dataframe] ; extra == 'server'
+  - duckdb!=1.4.0,<2 ; extra == 'server'
+  - entrypoints ; extra == 'server'
+  - fastapi>=0.132.0 ; extra == 'server'
+  - h5netcdf ; extra == 'server'
+  - h5py ; extra == 'server'
+  - hdf5plugin ; extra == 'server'
+  - jinja2 ; extra == 'server'
+  - jmespath ; extra == 'server'
+  - lz4 ; extra == 'server'
+  - minio ; extra == 'server'
+  - ndindex ; extra == 'server'
+  - numba>=0.59.0 ; extra == 'server'
+  - numcodecs ; extra == 'server'
+  - numpy ; extra == 'server'
+  - obstore ; extra == 'server'
+  - openpyxl ; extra == 'server'
+  - opentelemetry-exporter-otlp-proto-http ; extra == 'server'
+  - opentelemetry-instrumentation-asyncpg ; extra == 'server'
+  - opentelemetry-instrumentation-dbapi ; extra == 'server'
+  - opentelemetry-instrumentation-fastapi ; extra == 'server'
+  - opentelemetry-instrumentation-httpx>=0.65b0 ; extra == 'server'
+  - opentelemetry-instrumentation-redis ; extra == 'server'
+  - opentelemetry-sdk ; extra == 'server'
+  - packaging ; extra == 'server'
+  - pandas ; extra == 'server'
+  - pillow ; extra == 'server'
+  - prometheus-client ; extra == 'server'
+  - pyarrow>=14.0.1 ; extra == 'server'
+  - pyjwt[crypto]>=2.15.1 ; extra == 'server'
+  - python-dateutil ; extra == 'server'
+  - python-multipart ; extra == 'server'
+  - ragged ; extra == 'server'
+  - redis ; extra == 'server'
+  - sparse>=0.15.5 ; extra == 'server'
+  - sqlalchemy[asyncio]>=2 ; extra == 'server'
+  - stamina ; extra == 'server'
+  - starlette>=0.48.0 ; extra == 'server'
+  - strawberry-graphql[fastapi]>=0.315.3 ; extra == 'server'
+  - tifffile ; extra == 'server'
+  - uvicorn[standard] ; extra == 'server'
+  - websockets ; extra == 'server'
+  - xarray ; extra == 'server'
+  - zarr ; extra == 'server'
+  - zstandard ; extra == 'server'
+  - ndindex ; extra == 'sparse'
+  - numba>=0.59.0 ; extra == 'sparse'
+  - pyarrow>=14.0.1 ; extra == 'sparse'
+  - sparse>=0.15.5 ; extra == 'sparse'
+  - dask[array] ; extra == 'xarray'
+  - pandas ; extra == 'xarray'
+  - pyarrow ; extra == 'xarray'
+  - xarray ; extra == 'xarray'
+  requires_python: '>=3.11'
 - pypi: https://files.pythonhosted.org/packages/ef/90/5d0096a325aa0f83ba7a3968bfb485b67e32c947bdf9cd0fcb4b485be718/filelock-4.2.10-py3-none-any.whl
   name: filelock
   version: 4.2.10

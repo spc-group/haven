@@ -74,6 +74,7 @@ class TiledServerInfo:
             host=self.host,
             api_key=self.api_key,
         )
+        print(config_str)
         config_file = self.storage_path / "server_config.yml"
         with open(config_file, mode="w") as fd:
             fd.write(config_str)

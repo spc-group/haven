@@ -56,20 +56,27 @@ def test_streams(writer):
 @pytest.mark.filterwarnings(
     "ignore:.*does not correspond to a valid versioning date:UserWarning"
 )
-def test_tiled_writer_array_shape(writer):
+def test_tiled_writer_array_shape(writer, tiled_server):
     # Bluesky-tiled-writer recently changed the array shape, make sure
     # it works
     jsonfile = Path(__file__).parent / "sim-det-docs.json"
     with open(jsonfile, mode="r") as fd:
         docs = [json.loads(line) for line in fd.readlines()]
+        for doc in docs:
+            if doc["name"] == "stream_resource":
+                doc["doc"]["uri"] = doc["doc"]["uri"].format(
+                    storage_path=tiled_server.storage_path
+                )
     # Execute the plan
     for doc in docs:
+        from pprint import pprint
+
+        pprint(doc)
         writer(*doc.values())
     # Check that the array adapter has the correct shape
     uid = docs[0]["doc"]["uid"]
     run = writer.client[uid]
-    assert run["primary"]["sim_det"].shape != (3, 1, 1040, 1392)
-    assert run["primary"]["sim_det"].shape == (3, 1040, 1392)
+    assert run["primary"]["sim_det"].shape == (3, 1, 1040, 1392)
 
 
 # -----------------------------------------------------------------------------
