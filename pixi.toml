@@ -151,7 +151,8 @@ cmd = "black src/ tests/ {{ check_flag }}"
 qtawesome = ">=1.4.0"
 pyqtgraph = "*"
 qasync = "*"
-bluesky-widgets = "*"
+# Temporarily use a local install until bluesky-widgets supports pyside6
+bluesky-widgets = { path = "../bluesky-widgets", editable = true }
 pydm = ">=1.29.0"
 pyside6 = ">=6.9.3, <7"
 chemformula = ">=1.5.1, <2"
