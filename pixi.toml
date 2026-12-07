@@ -24,7 +24,7 @@ xrayutilities = "*"
 
 [environments]
 default =  { solve-group = "default" }
-dev =      { features = ["bluesky", "ipython", "dev",   "pytest", "gui_pyside6", "qserver", "tiled", "ai"] }
+dev =      { features = ["bluesky", "ipython", "dev",   "pytest", "gui", "qserver", "tiled", "ai"] }
 qa =       { features = ["bluesky", "ipython", "qa",    "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
 9bm =      { features = ["bluesky", "ipython", "9bm",   "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
 20bm =      { features = ["bluesky", "ipython", "20bm",   "pytest", "gui", "qserver", "tiled"], solve-group = "beamlines" }
@@ -146,26 +146,8 @@ args = [
 cmd = "black src/ tests/ {{ check_flag }}"
 
 [feature.gui.dependencies]
-# Old dependencies until pydm is stable with pyside6
-qt = ">=5.15"
-pyqt = ">=5.15"
-qtawesome = ">=1.4.2"
-pyqtgraph = "*"
-pydm = ">=1.29.0"
-qasync = "*"
-font-otf-fontawesome = ">=7.2.0,<8"
 
 [feature.gui.pypi-dependencies]
-bluesky-widgets = "*"
-
-[feature.gui.tasks]
-firefly = "firefly"
-
-[feature.gui_pyside6.dependencies]
-# qt6-main = "*"
-# pyside6 = "*"
-
-[feature.gui_pyside6.pypi-dependencies]
 qtawesome = ">=1.4.0"
 pyqtgraph = "*"
 qasync = "*"
@@ -174,10 +156,10 @@ pydm = ">=1.29.0"
 pyside6 = ">=6.9.3, <7"
 chemformula = ">=1.5.1, <2"
 
-[feature.gui_pyside6.tasks]
+[feature.gui.tasks]
 firefly = "firefly"
 
-[feature.gui_pyside6.activation.env]
+[feature.gui.activation.env]
 QT_API = "pyside6"
 
 # [feature.designer.dependencies]
