@@ -7,12 +7,16 @@ from ophyd_async.core import Device
 from pydm.widgets import PyDMByteIndicator
 from qasync import asyncSlot
 from qtpy.QtCore import QTimer
+from qtpy.QtGui import QColor
 from qtpy.QtWidgets import QHBoxLayout, QPushButton, QSizePolicy
 
 from firefly import display
 from haven.devices.shutter import ShutterState
 
 log = logging.getLogger(__name__)
+
+GREEN = QColor.fromRgb(212, 237, 218)
+YELLOW = QColor.fromRgb(235, 241, 181)
 
 
 def name_to_title(name: str):
@@ -52,9 +56,9 @@ class StatusDisplay(display.FireflyDisplay):
         await shutter.set(position)
 
     def add_shutter_widgets(self, shutter):
-        # Add widgets for shutters
-        on_color = self.ui.shutter_permit_indicator.onColor
-        off_color = self.ui.shutter_permit_indicator.offColor
+        self.ui.shutter_permit_indicator.onColor = GREEN
+        self.ui.shutter_permit_indicator.offColor = YELLOW
+        self.ui.shutter_permit_indicator.showLabels = False
         # Add a layout with the buttons
         layout = QHBoxLayout()
         label = name_to_title(shutter.name) + ":"
@@ -68,8 +72,8 @@ class StatusDisplay(display.FireflyDisplay):
         indicator.numBits = 2
         indicator.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
         # Switch colors because open is 0 which should means "good"
-        indicator.offColor = on_color
-        indicator.onColor = off_color
+        indicator.offColor = GREEN
+        indicator.onColor = YELLOW
         layout.addWidget(indicator)
         # Button to open the shutter
         open_btn = QPushButton(parent=self)
