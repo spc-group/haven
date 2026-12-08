@@ -39,6 +39,7 @@ from haven.plans import (  # noqa: F401
     XAFSRegion,
     adaptive_xanes,
     auto_gain,
+    auto_gain_exafs,
     calibrate,
     count,
     emission_map_scan,
@@ -167,6 +168,7 @@ else:
 plan_decorator = haven.plans.chain(*plan_decorators)
 
 auto_gain = plan_decorator(auto_gain)
+auto_gain_exafs = plan_decorator(auto_gain_exafs)
 count = plan_decorator(count)
 fly_scan = plan_decorator(fly_scan)
 grid_scan = plan_decorator(grid_scan)
