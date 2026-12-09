@@ -1,16 +1,18 @@
+import logging
 from queue import Queue
 from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
 from bluesky import RunEngine
+from bluesky import plan_stubs as bps
 from bluesky import preprocessors as bpp
 from bluesky_adaptive.recommendations import NoRecommendation
-from ophyd_async.core import init_devices
+from ophyd_async.core import callback_on_mock_execute, init_devices, set_mock_value
 from ophyd_async.epics.motor import Motor
 
 from haven.devices import ApsMachine
-from haven.plans import _auto_gain, auto_gain
+from haven.plans import _auto_gain, auto_gain, auto_gain_exafs
 
 
 def test_plan_recommendations(ion_chamber):
@@ -150,6 +152,16 @@ def test_recommender_fill_missing_gains(recommender):
     assert recommender.next_gain(df) == 11
 
 
+def test_recommender_fill_missing_gains_by_value(recommender):
+    """Are gains already measured recognized by their value, not their
+    row in the history?"""
+    gains = [[0], [3], [1]]
+    volts = [[0.3], [5.2], [1.5]]
+    recommender.ingest_many(gains, volts)
+    df = recommender.dfs[0]
+    assert recommender.next_gain(df) == 2
+
+
 def test_recommender_no_high(recommender):
     """If the gain happens to be in range first try, we need to get
     more data to be sure we have the best point.
@@ -260,3 +272,188 @@ def test_plan_in_run_engine(ion_chamber):
     RE.preprocessors.append(sd)
     plan = auto_gain(ion_chambers=[ion_chamber])
     RE(plan)
+
+
+@pytest.fixture()
+async def motor():
+    motor = Motor("", name="motor")
+    await motor.connect(mock=True)
+    return motor
+
+
+def simulate_preamp(ion_chamber, positioner, best_gain):
+    """Make the voltmeter read like a real pre-amp.
+
+    The output rises about ten-fold every three gain levels, and is
+    on target (2.5 V) at ``best_gain(position)``, so a weaker beam
+    needs a higher gain.
+
+    """
+
+    async def measure():
+        gain = await ion_chamber.preamp.gain_level.get_value()
+        position = await positioner.user_setpoint.get_value()
+        volts = 2.5 * 10 ** ((gain - best_gain(position)) / 3)
+        set_mock_value(ion_chamber.voltmeter_channel.final_value, volts)
+
+    callback_on_mock_execute(ion_chamber.voltmeter_channel.process_record, measure)
+
+
+def test_plan_positional_ion_chambers(ion_chamber):
+    """Older calls give the ion chambers as the only positional argument."""
+    queue = Queue()
+    queue.put({ion_chamber.preamp.gain_level.name: 12})
+    queue.put(None)
+    msgs = list(auto_gain([ion_chamber], queue=queue))
+    set_msgs = [msg for msg in msgs if msg.command == "set"]
+    assert [msg.args[0] for msg in set_msgs] == [13, 12]
+
+
+def test_plan_multiple_positions(ion_chamber, motor):
+    """Does the plan optimize the gains at each point of the range?"""
+    queue = Queue()
+    for i in range(3):
+        queue.put(None)
+    plan = auto_gain(motor, 0, 10, ion_chambers=[ion_chamber], num=3, queue=queue)
+    msgs = list(plan)
+    positions = [msg.args[0] for msg in msgs if msg.obj is motor]
+    assert positions == [0, 5, 10]
+    open_msgs = [msg for msg in msgs if msg.command == "open_run"]
+    assert len(open_msgs) == 3
+
+
+def test_plan_moves_positioners_together(ion_chamber, motor):
+    other_motor = Motor("", name="other_motor")
+    queue = Queue()
+    for i in range(2):
+        queue.put(None)
+    plan = auto_gain(
+        motor, 0, 10, other_motor, 100, 200, ion_chambers=[ion_chamber], queue=queue
+    )
+    msgs = list(plan)
+    assert [msg.args[0] for msg in msgs if msg.obj is motor] == [0, 10]
+    assert [msg.args[0] for msg in msgs if msg.obj is other_motor] == [100, 200]
+
+
+def test_plan_passes_search_args(ion_chamber, motor, monkeypatch):
+    queue = Queue()
+    for i in range(2):
+        queue.put(None)
+    monkeypatch.setattr(_auto_gain, "GainRecommender", MagicMock())
+    plan = auto_gain(
+        motor,
+        0,
+        10,
+        ion_chambers=[ion_chamber],
+        volts_min=1.0,
+        volts_max=4.0,
+        prefer="upper",
+        queue=queue,
+    )
+    list(plan)
+    assert _auto_gain.GainRecommender.call_count == 2
+    _auto_gain.GainRecommender.assert_called_with(
+        volts_min=1.0, volts_max=4.0, target_volts=4.0
+    )
+
+
+@pytest.mark.parametrize(
+    "args,num", [(("motor", 0), 2), (("motor", 0, 10), 1)], ids=["no-stop", "num=1"]
+)
+def test_plan_rejects_bad_args(ion_chamber, motor, args, num):
+    args = [motor if arg == "motor" else arg for arg in args]
+    with pytest.raises(ValueError):
+        list(auto_gain(*args, ion_chambers=[ion_chamber], num=num))
+
+
+@pytest.mark.slow
+def test_plan_keeps_lowest_gain(ion_chamber, motor):
+    """Is each pre-amp left at the gain that suits the brightest point?"""
+    best_gains = {0: 14, 5: 11, 10: 12}
+    simulate_preamp(ion_chamber, motor, lambda pos: best_gains[round(pos)])
+    RE = RunEngine(call_returns_result=True)
+    result = RE(auto_gain(motor, 0, 10, ion_chambers=[ion_chamber], num=3))
+    assert result.plan_result == {ion_chamber.name: 11}
+    gain = RE(bps.rd(ion_chamber.preamp.gain_level)).plan_result
+    assert gain == 11
+
+
+def test_choose_lowest_gains():
+    gains = {
+        "I0": {"8133.0 eV": 12, "8483.0 eV": 13, "8833.0 eV": 14},
+        "It": {"8133.0 eV": 9, "8483.0 eV": 11, "8833.0 eV": 10},
+    }
+    assert _auto_gain.choose_lowest_gains(gains) == {"I0": 12, "It": 9}
+
+
+def test_choose_lowest_gains_warns_on_wide_spread(caplog):
+    gains = {"It": {"8133.0 eV": 8, "8833.0 eV": 12}}
+    with caplog.at_level(logging.WARNING):
+        assert _auto_gain.choose_lowest_gains(gains) == {"It": 8}
+    assert "8833.0 eV" in caplog.text
+
+
+def test_choose_lowest_gains_quiet_on_narrow_spread(caplog):
+    gains = {"It": {"8133.0 eV": 10, "8833.0 eV": 12}}
+    with caplog.at_level(logging.WARNING):
+        _auto_gain.choose_lowest_gains(gains)
+    assert caplog.text == ""
+
+
+def test_exafs_energies(ion_chamber, mono):
+    """Does the EXAFS plan visit both ends of the range and the middle?"""
+    queue = Queue()
+    for i in range(3):
+        queue.put(None)
+    plan = auto_gain_exafs(
+        8333,
+        ion_chambers=[ion_chamber],
+        monochromators=[mono],
+        undulators=[],
+        queue=queue,
+    )
+    msgs = list(plan)
+    energies = [msg.args[0] for msg in msgs if msg.obj is mono.energy]
+    assert energies == [8133, 8483, 8833]
+
+
+def test_exafs_edge_name(ion_chamber, mono):
+    """Can E0 be given as an edge name, like xafs_scan?"""
+    queue = Queue()
+    for i in range(2):
+        queue.put(None)
+    plan = auto_gain_exafs(
+        "Ni-K",
+        ion_chambers=[ion_chamber],
+        e_min=-100,
+        e_max=300,
+        num=2,
+        monochromators=[mono],
+        undulators=[],
+        queue=queue,
+    )
+    msgs = list(plan)
+    energies = [msg.args[0] for msg in msgs if msg.obj is mono.energy]
+    assert energies == pytest.approx([8233, 8633], abs=1)
+
+
+@pytest.mark.parametrize(
+    "kwargs", [{"num": 1}, {"e_min": 100, "e_max": -100}], ids=["num=1", "reversed"]
+)
+def test_exafs_rejects_bad_range(ion_chamber, kwargs):
+    with pytest.raises(ValueError):
+        list(auto_gain_exafs(8333, ion_chambers=[ion_chamber], **kwargs))
+
+
+@pytest.mark.slow
+def test_exafs_keeps_lowest_gain(ion_chamber, mono):
+    """Is each pre-amp left at a gain that is safe across the range?"""
+    # The beam gets weaker towards high energy
+    best_gains = {8133: 10, 8483: 11, 8833: 12}
+    simulate_preamp(ion_chamber, mono.energy, lambda E: best_gains[round(E)])
+    RE = RunEngine(call_returns_result=True)
+    plan = auto_gain_exafs(
+        8333, ion_chambers=[ion_chamber], monochromators=[mono], undulators=[]
+    )
+    result = RE(plan)
+    assert result.plan_result == {ion_chamber.name: 10}
