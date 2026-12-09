@@ -2,7 +2,13 @@ import asyncio
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from ophyd_async.core import DetectorTriggerLogic, SignalR, derived_signal_r
+from ophyd_async.core import (
+    DetectorTriggerLogic,
+    SignalR,
+    StrictEnum,
+    derived_signal_r,
+    soft_signal_rw,
+)
 from ophyd_async.epics.adcore import (
     ADAcquireLogic,
     ADBaseDataType,
@@ -13,27 +19,39 @@ from ophyd_async.epics.adcore import (
     prepare_exposures,
 )
 from ophyd_async.epics.core import epics_signal_r, epics_signal_rw_rbv
+from packaging.version import Version
 
 from .area_detectors import default_path_provider
 
 
-def data_type_from_bit_depth(bit_depth: int) -> ADBaseDataType:
+class Signed(StrictEnum):
+    SIGNED = "Signed"
+    UNSIGNED = "Unsigned"
+
+
+def data_type_from_bit_depth(bit_depth: int, signed: Signed) -> ADBaseDataType:
     """Decide on a numpy datatype based on bit depth.
 
     Assumes that the Eiger will always write unsigned data.
 
     """
     data_types = {
-        8: ADBaseDataType.UINT8,
-        16: ADBaseDataType.UINT16,
-        32: ADBaseDataType.UINT32,
-        64: ADBaseDataType.UINT64,
+        (Signed.UNSIGNED, 8): ADBaseDataType.UINT8,
+        (Signed.UNSIGNED, 16): ADBaseDataType.UINT16,
+        (Signed.UNSIGNED, 32): ADBaseDataType.UINT32,
+        (Signed.UNSIGNED, 64): ADBaseDataType.UINT64,
+        (Signed.SIGNED, 8): ADBaseDataType.INT8,
+        (Signed.SIGNED, 16): ADBaseDataType.INT16,
+        (Signed.SIGNED, 32): ADBaseDataType.INT32,
+        (Signed.SIGNED, 64): ADBaseDataType.INT64,
     }
-    return data_types.get(bit_depth, ADBaseDataType.UNDEFINED)
+    return data_types.get((signed, bit_depth), ADBaseDataType.UNDEFINED)
 
 
 class EigerDriverIO(ADBaseIO):
-    def __init__(self, prefix, name=""):
+    data_type: SignalR[ADBaseDataType]
+
+    def __init__(self, prefix, name="", driver_version: str | None = None):
         # Detector information
         self.description = epics_signal_r(str, f"{prefix}Description_RBV")
         self.pixel_size_x = epics_signal_r(float, f"{prefix}XPixelSize_RBV")
@@ -47,9 +65,13 @@ class EigerDriverIO(ADBaseIO):
         self.photon_energy = epics_signal_rw_rbv(float, f"{prefix}PhotonEnergy")
         super().__init__(prefix=prefix, name=name)
         # Fixes a bug where the standard data type RBV PV is wrong
+        if driver_version != None and Version(driver_version) >= Version("3.6.0"):
+            self.signed_data = epics_signal_rw_rbv(Signed, f"{prefix}SignedData")
+        else:
+            self.signed_data = soft_signal_rw(Signed, initial_value=Signed.UNSIGNED)
         old_name = self.data_type.name
         self.data_type = derived_signal_r(
-            data_type_from_bit_depth, bit_depth=self.bit_depth
+            data_type_from_bit_depth, bit_depth=self.bit_depth, signed=self.signed_data
         )
         self.data_type.set_name(old_name)
 
@@ -72,7 +94,13 @@ class EigerTriggerLogic(DetectorTriggerLogic):
 
 
 class EigerDetector(AreaDetector):
-    """An Eiger area detector, e.g. Eiger 500K."""
+    """An Eiger area detector, e.g. Eiger 500K.
+
+    Passing in *driver_version* can enable newer features that may not
+    be available on older driver versions, such as support for signed
+    data.
+
+    """
 
     _ophyd_labels_ = {"detectors", "area_detectors"}
 
@@ -85,13 +113,16 @@ class EigerDetector(AreaDetector):
         plugins: dict[str, NDPluginBaseIO] | None = None,
         config_sigs: Sequence[SignalR] = (),
         name: str = "",
+        driver_version: str | None = None,
     ) -> None:
         if len(writer_factories) == 0:
             writer_factories = (
                 ADWriterFactory.hdf(default_path_provider(), writer_suffix="HDF1:"),
             )
         # Area detector IO devices
-        driver = EigerDriverIO(f"{prefix}{driver_suffix}")
+        driver = EigerDriverIO(
+            f"{prefix}{driver_suffix}", driver_version=driver_version
+        )
         config_sigs = (
             driver.pixel_size_x,
             driver.pixel_size_y,

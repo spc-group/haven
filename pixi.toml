@@ -21,6 +21,7 @@ stamina = "*"
 tomlkit = "*"
 xraydb = ">=4.5.0"
 xrayutilities = "*"
+packaging = ">=26.4, <27"
 
 [environments]
 default =  { solve-group = "default" }
@@ -208,6 +209,7 @@ aps-ai-beamline-controller = "==0.0.104"
 # (Installing these xrf tools breaks haven with an error about missing
 # xcb plugin)
 [feature.xrftools.dependencies]
+packaging= ">=26.4"
 wxPython = ">=4.2"
 spglib = ">=2.7.0,<3"
 

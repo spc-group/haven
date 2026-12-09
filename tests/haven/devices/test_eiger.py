@@ -67,6 +67,17 @@ async def test_dtype(eiger):
     await assert_value(eiger.driver.data_type, ADBaseDataType.UINT32)
 
 
+async def test_signed_dtype(eiger):
+    """Our eiger detector support has a bug where the "DataType_RBV" PV
+    reports "int8" even though the detector is producing other data
+    types.
+
+    """
+    set_mock_value(eiger.driver.bit_depth, 32)
+    set_mock_value(eiger.driver.signed_data, "Signed")
+    await assert_value(eiger.driver.data_type, ADBaseDataType.INT32)
+
+
 # -----------------------------------------------------------------------------
 # :author:    Mark Wolfman
 # :email:     wolfman@anl.gov
