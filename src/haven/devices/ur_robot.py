@@ -178,3 +178,36 @@ class UR(Device):
     pose_y_readback = Component(
         _TCPAxisSignal, derived_from="pose.readback", axis=1, kind="omitted"
     )
+
+    cal_x_8 = Component(EpicsSignal, "Cal8:X")
+    cal_y_8 = Component(EpicsSignal, "Cal8:Y")
+    cal_z_8 = Component(EpicsSignal, "Cal8:Z")
+
+    cal_rx_8 = Component(EpicsSignal, "Cal8:Rx")
+    cal_ry_8 = Component(EpicsSignal, "Cal8:Ry")
+    cal_rz_8 = Component(EpicsSignal, "Cal8:Rz")
+
+    cal_x_22 = Component(EpicsSignal, "Cal22:X")
+    cal_y_22 = Component(EpicsSignal, "Cal22:Y")
+    cal_z_22 = Component(EpicsSignal, "Cal22:Z")
+
+    cal_rx_22 = Component(EpicsSignal, "Cal22:Rx")
+    cal_ry_22 = Component(EpicsSignal, "Cal22:Ry")
+    cal_rz_22 = Component(EpicsSignal, "Cal22:Rz")
+
+    cal_stage_x = Component(EpicsSignal, "CalStage:X")
+    cal_stage_y = Component(EpicsSignal, "CalStage:Y")
+    cal_stage_z = Component(EpicsSignal, "CalStage:Z")
+
+    cal_stage_rx = Component(EpicsSignal, "CalStage:Rx")
+    cal_stage_ry = Component(EpicsSignal, "CalStage:Ry")
+    cal_stage_rz = Component(EpicsSignal, "CalStage:Rz")
+
+
+    load_urp = Component(EpicsSignal, "Dashboard:LoadURP", put_complete=True)
+    play = Component(EpicsSignal, "Dashboard:Play", put_complete=True)
+
+
+    save_cal_stage = Component(EpicsSignal, "CalStage:Save", put_complete=True)
+    save_cal_8 = Component(EpicsSignal, "Cal8:Save", put_complete=True)
+    save_cal_22 = Component(EpicsSignal, "Cal22:Save", put_complete=True)
