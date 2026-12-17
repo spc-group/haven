@@ -50,6 +50,8 @@ import logging
 from bluesky import plan_stubs as bps
 from ophyd.status import SubscriptionStatus
 
+from ..devices.ur_robot import UR
+
 log = logging.getLogger(__name__)
 
 
@@ -74,6 +76,9 @@ _CAMERA_OFFSET = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 # STAGE_POSITION = [
 #     coord + offset for coord, offset in zip(_STAGE_XYZ + _STAGE_RXYZ, _CAMERA_OFFSET)
 # ]
+
+
+Pose = tuple[float, float, float, float, float, float]
 
 
 def read_stage_pose(ur5):
@@ -246,7 +251,7 @@ def above_pose(pose):
 #         Where to place the holder; defaults to :data:`STAGE_POSITION`. Pass the
 #         calibrated stage pose once it is known.
 
-def load_sample(ur5, sample, stage=None):
+def load_sample(ur5: UR, sample: int | Pose, stage: Pose | None = None):
     """Move a sample holder from the board onto the stage.
 
     Mirrors ``SampleGroup.load``.
@@ -392,6 +397,7 @@ def run_urp(ur5, program, timeout=600):
     yield from bps.mv(ur5.play, 1)
     while not finished.done:
         yield from bps.sleep(0.1)
+    log.debug("Finished urp %r", program)
     if not finished.success:
         raise RuntimeError(
             f"{program} did not finish within {timeout} s "
@@ -415,9 +421,21 @@ def calibrate_robot(ur5, timeout=600):
     # 1. Stage.
     yield from run_urp(ur5, "cal_stage.urp", timeout=timeout)
     yield from bps.mv(ur5.save_cal_stage, 1)
+
+    # We need to move up by 100 mm to avoid the KB mirror tank
+    # To-do: this should be part of `home_robot()`
+    # current_pose = yield from bps.rd(ur5.pose)
+    # new_pose = (*current_pose[:2], current_pose[2]+100, *current_pose[3:])
+    # yield from bps.mv(ur5.reupload_control_script, 1)
+    # yield from move_to(ur5, new_pose)
+    # yield from home_robot(ur5)
+    yield from bps.input_plan("Move the robot home (enter to continue)")
+    
     # 2. Holder #8.
     yield from run_urp(ur5, "cal_pos8.urp", timeout=timeout)
     yield from bps.mv(ur5.save_cal_8, 1)
+    yield from bps.input_plan("Move the robot home (enter to continue)")
+
     # 3. Holder #22.
     yield from run_urp(ur5, "cal_pos22.urp", timeout=timeout)
     yield from bps.mv(ur5.save_cal_22, 1)

@@ -172,6 +172,7 @@ class UR(Device):
 
     moving = Component(EpicsSignal, "Control:Moving")
     stop_robot = Component(EpicsSignal, "Control:Stop.PROC", kind="omitted")
+    reupload_control_script = Component(EpicsSignal, "Control:ReuploadControlScript.PROC", kind="omitted")
     gripper = Component(_URRobotiqGripperGroup, "")
     joints = Component(_URJointGroup, "")
     pose = Component(_URPoseGroup, "")
