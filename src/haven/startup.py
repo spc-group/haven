@@ -56,19 +56,18 @@ from haven.plans import (  # noqa: F401
 from haven.preprocessors import fixed_offset_wrapper as fixed_offset_wrapper
 from haven.preprocessors import open_shutters_decorator as open_shutters_decorator
 
-log = logging.getLogger("haven")
-
-console_messages = []
-
-is_qserver = is_re_worker_active()
-
 # Configure logging
-config = haven.load_config()
+log = logging.getLogger("haven")
 try:
-    haven.setup_logging(config.logging)
+    haven.setup_logging()
 except ValueError as exc:
     log.exception(exc)
     warnings.warn(f"Could not configure logging: {exc}")
+
+
+console_messages = []
+is_qserver = is_re_worker_active()
+config = haven.load_config()
 
 # Create a run engine
 writer = None

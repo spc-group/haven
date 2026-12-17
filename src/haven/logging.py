@@ -1,7 +1,10 @@
 import logging
+import logging.config
 import sys
+from collections.abc import Mapping
+from pathlib import Path
 
-from .iconfig import LoggingConfig
+from .iconfig import LoggingConfig, default_config_file, load_file
 
 try:
     from IPython import get_ipython
@@ -34,7 +37,7 @@ class ColorfulFormatter(logging.Formatter):
         return s
 
 
-def setup_logging(config: LoggingConfig):
+def setup_logging(config: LoggingConfig | None = None):
     """Configure logging for a python session.
 
     1. Sets up logging, *config* should be a format consistent with
@@ -44,6 +47,24 @@ def setup_logging(config: LoggingConfig):
 
     """
     old_excepthook = sys.excepthook
+
+    if config is not None:
+        config_ = config
+    else:
+        # Add config file from environmental variable
+        try:
+            config_file = default_config_file().parent / "logging.toml"
+        except RuntimeError as exc:
+            config_dict = LoggingConfig()
+        else:
+            # Load the files from disk
+            config_dict = (
+                config if isinstance(config, Mapping) else load_file(Path(config_file))
+            )
+            config_ = LoggingConfig(**config_dict)
+
+    # Do the dictionary configuration
+    logging.config.dictConfig(config_.model_dump(by_alias=True))
 
     def log_exception_python(type, value, traceback):
         log = logging.getLogger("exceptions")
@@ -60,3 +81,5 @@ def setup_logging(config: LoggingConfig):
         get_ipython().set_custom_exc((Exception,), log_exception_ipython)
     else:
         sys.excepthook = log_exception_python
+
+    return config_

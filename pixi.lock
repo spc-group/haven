@@ -7071,12 +7071,16 @@ packages:
   requires_dist:
   - bluesky-live>=0.0.7
   - numpy
+  - python-dateutil
+  - pytz
   - suitcase-utils<=0.5.3
+  - tzlocal>=3
   - bluesky ; extra == 'examples'
   - databroker<2 ; extra == 'examples'
   - intake<2 ; extra == 'examples'
   - ophyd>=1.5.3 ; extra == 'examples'
   - pyzmq ; extra == 'examples'
+  - setuptools ; extra == 'examples'
   - suitcase-msgpack ; extra == 'examples'
   - ipywidgets ; extra == 'jupyter'
   - ipympl ; extra == 'jupyter'
@@ -7087,6 +7091,9 @@ packages:
   - pyside6 ; extra == 'pyside6'
   - qtpy ; extra == 'pyside6'
   - matplotlib ; extra == 'pyside6'
+  - pyqt6 ; extra == 'pyqt6'
+  - qtpy ; extra == 'pyqt6'
+  - matplotlib ; extra == 'pyqt6'
   - bluesky-widgets[examples,jupyter,pyqt5] ; extra == 'complete'
   - bluesky-widgets[examples,jupyter,pyqt5] ; extra == 'dev'
   - bluesky-kafka ; extra == 'dev'
@@ -7100,7 +7107,6 @@ packages:
   - pytest-qt ; extra == 'dev'
   - pyyaml ; extra == 'dev'
   - ruff ; extra == 'dev'
-  - setuptools ; extra == 'dev'
   - sphinx ; extra == 'dev'
   - sphinx-copybutton ; extra == 'dev'
   - sphinx-rtd-theme ; extra == 'dev'

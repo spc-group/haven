@@ -142,7 +142,6 @@ class HavenConfig(ConfigModel):
     device_files: Sequence[str] = []
     ptz_cameras: Mapping[str, str] = {}
     feature_flags: FeatureFlagConfig = FeatureFlagConfig()  # type: ignore
-    logging: LoggingConfig = LoggingConfig()
 
     def device_parameters(self):
         """Return the parameters for the devices from "device_files" key."""
