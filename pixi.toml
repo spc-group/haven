@@ -274,7 +274,7 @@ QSERVER_ZMQ_INFO_ADDRESS_FOR_SERVER = "tcp://*:60625"
 
 
 [feature.20bm.activation.env]
-BLUESKY_DIR = "/net/s20data/export/sector20/BMBeamline/haven/"
+BLUESKY_DIR = "/net/s20data/export/sector20/BMBeamline/bluesky_config/"
 HAVEN_CONFIG = "${BLUESKY_DIR}haven.toml"
 TILED_CONFIG = "${BLUESKY_DIR}tiled_server_config.yml"
 QSERVER_ZMQ_CONTROL_ADDRESS = "tcp://blackcomb.xray.aps.anl.gov:60615"
