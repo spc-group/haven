@@ -14,7 +14,7 @@ from haven.preprocessors import (
 
 from ._adaptive_xanes import adaptive_xanes as adaptive_xanes
 from ._align_monochromators import align_monochromators  # noqa: F401
-from ._auto_gain import auto_gain
+from ._auto_gain import auto_gain, auto_gain_exafs
 from ._bluesky import count as count
 from ._bluesky import grid_scan as grid_scan
 from ._bluesky import rel_grid_scan as rel_grid_scan
@@ -73,6 +73,7 @@ del baseline_decorator
 __all__ = [
     "align_monochromators",
     "auto_gain",
+    "auto_gain_exafs",
     "calibrate",
     "grid_fly_scan",
     "focus_kb_mirrors",

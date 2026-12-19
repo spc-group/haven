@@ -91,6 +91,7 @@ def test_plans_available(api):
         "sleep",
         "xafs_scan",
         "auto_gain",
+        "auto_gain_exafs",
         "calibrate",
         "count",
         "list_scan",
